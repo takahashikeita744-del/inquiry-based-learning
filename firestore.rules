@@ -1,0 +1,82 @@
+rules_version = '2';
+// ランキングの不正対策ルール。Firebaseコンソール → Firestore Database → ルール に、この全文を貼り付けて「公開」します。
+// 値を変えるときは fbsync.js の DAILY_MAX(30000)と合わせてください。
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 日付は「日本時間+3時間」(= UTC+12時間)で数えます。午後9時に1日が切り替わります。
+    function dayKey(t) {
+      let u = t + duration.value(12, 'h');
+      return string(u.year()) + '-' + (u.month() < 10 ? '0' : '') + string(u.month()) + '-' + (u.day() < 10 ? '0' : '') + string(u.day());
+    }
+    function today()     { return dayKey(request.time); }
+    function yesterday() { return dayKey(request.time - duration.value(1, 'd')); }
+    function pos(x)      { return x > 0 ? x : 0; }
+
+    // 書き込める項目と、その型・大きさ
+    function shapeOk(d) {
+      return d.keys().hasOnly(['name', 'weekKey', 'weekCoins', 'monthKey', 'monthCoins', 'updated', 'icon', 'log', 'ts'])
+        && d.keys().hasAll(['name', 'weekCoins', 'monthCoins', 'updated', 'log', 'ts'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 20
+        && d.weekCoins is number && d.weekCoins >= 0 && d.weekCoins <= 3000000
+        && d.monthCoins is number && d.monthCoins >= 0 && d.monthCoins <= 3000000
+        && d.updated is number
+        && (!('icon' in d) || (d.icon is string && d.icon.size() <= 20000))
+        && d.log is map && d.log.size() <= 120
+        && d.ts == request.time;                       // 送信時刻はサーバーの時刻に固定
+    }
+
+    // 今日と昨日の1日分は、30000コインまで
+    function dayOk(d) {
+      let t = d.log.get(today(), 0);
+      let y = d.log.get(yesterday(), 0);
+      return t is number && y is number && t <= 30000 && y <= 30000;
+    }
+
+    // 初めて作るとき: 今日と昨日だけ、それぞれ5000コインまで(新しいIDを作って一気に稼ぐことを防ぎます)
+    function createOk(d) {
+      return d.log.keys().toSet().difference([today(), yesterday()].toSet()).size() == 0
+        && d.log.get(today(), 0) <= 5000 && d.log.get(yesterday(), 0) <= 5000;
+    }
+
+    // 更新するとき: 変えられるのは今日と昨日だけ(古い日の書き換えは禁止、消すのはOK)
+    function logChangeOk(oldLog, newLog) {
+      let changed = newLog.diff(oldLog).affectedKeys();
+      let removed = oldLog.keys().toSet().difference(newLog.keys().toSet());
+      return changed.difference([today(), yesterday()].toSet()).hasOnly(removed);
+    }
+
+    // 1回の送信で増やせる量: min(5000, 1500 + 2×前回の送信からの秒数)
+    function gainOk(oldD, newD) {
+      let dt = (request.time - oldD.ts).seconds();
+      let cap = (1500 + 2 * dt) < 5000 ? (1500 + 2 * dt) : 5000;
+      let gt = pos(newD.log.get(today(), 0) - oldD.log.get(today(), 0));
+      let gy = pos(newD.log.get(yesterday(), 0) - oldD.log.get(yesterday(), 0));
+      return gt + gy <= cap;
+    }
+
+    match /players/{uid} {
+      allow read: if true;                              // ランキングは誰でも見られる
+      allow create: if request.auth != null && request.auth.uid == uid
+        && shapeOk(request.resource.data) && dayOk(request.resource.data)
+        && createOk(request.resource.data);
+      allow update: if request.auth != null && request.auth.uid == uid
+        && shapeOk(request.resource.data) && dayOk(request.resource.data)
+        && resource.data.ts is timestamp
+        && logChangeOk(resource.data.log, request.resource.data.log)
+        && gainOk(resource.data, request.resource.data);
+      allow delete: if request.auth != null && request.auth.uid == uid;   // 自分の記録だけ消せる
+    }
+
+    // ログインしたアカウント(メールアドレス)のバックアップ。本人だけが読み書きできます(ゲストは対象外)
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.keys().hasOnly(['v', 'data', 'mt', 'updated'])
+        && request.resource.data.data is map && request.resource.data.data.size() <= 80
+        && request.resource.data.mt is map && request.resource.data.mt.size() <= 20;
+    }
+  }
+}

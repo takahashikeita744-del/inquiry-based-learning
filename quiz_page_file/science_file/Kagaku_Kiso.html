@@ -174,7 +174,7 @@ const RAW=`
 配位数,ある中心粒子に直接結合している原子やイオンの数を何というか？
 アモルファス,規則正しい結晶構造をもたず長距離の秩序がない固体を何というか？
 圧力,単位面積あたりに垂直に働く力の大きさを何というか？
-中性子,粒子のうち電荷を持たないものはどれか？
+中性子,次の粒子のうち電荷を持たないものはどれか？
 電子,原子核の周囲を負の電荷をもって回っている粒子はどれか？
 陽子,原子核を構成し正の電荷をもつ粒子はどれか？
 イオン,原子や分子が電子を失ったり得たりして帯電した粒子を何というか？
@@ -289,7 +289,7 @@ const RAW=`
 銅,ダニエル電池の正極として用いられる赤色の金属は何か？
 負極,電池で酸化反応が起こり電子を放出する極を何というか？
 分極,電池使用中に極板上にガスが発生し起電力が低下する現象を何というか？
-ボルタ電池,亜鉛板と銅板を希硫酸に浸して作られた初期の電池の一つを何というか？
+ポルタ電池,亜鉛板と銅板を希硫酸に浸して作られた初期の電池の一つを何というか？
 亜鉛板,ダニエル電池の負極材料として用いられる金属板は何か？
 ダニエル電池,亜鉛と銅を用いて作られる代表的な一次電池を何というか？
 硫酸亜鉛,ダニエル電池の負極溶液として用いられる亜鉛塩の水溶液は何か？
@@ -356,7 +356,7 @@ const KEY="kagaku_kiso_stats_v1",XKEY="kagaku_kiso_extra_v1",CKEY="coins_v1";
 // ===== ミッション用の記録: 1回答ごとに、日付・教科ごとの回答数と正解数を残す =====
 // コインを一度だけ0に戻す(戻したあとは印が付き、二度とは戻りません)
 try{if(!localStorage.getItem("coins_reset_v2")){localStorage.setItem("coins_v1","0");localStorage.setItem("coins_reset_v2","1")}}catch(e){}
-function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l))}catch(e){}}
+function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l));try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}}catch(e){}}
 function missionLog(id,ok){
   try{
     const p=n=>String(n).padStart(2,"0"),dk=d=>d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
@@ -366,6 +366,12 @@ function missionLog(id,ok){
     const old=new Date(Date.now()+10800000);old.setDate(old.getDate()-21);const lim=dk(old);
     Object.keys(L).forEach(k=>{if(k<lim)delete L[k]});
     localStorage.setItem("mission_log_v1",JSON.stringify(L));
+    // 学習の分析用: 日ごと・クイズごとの回答数(a)と正解数(o)を120日分残す
+    const S=JSON.parse(localStorage.getItem("study_log_v1"))||{},sd=S[t]||(S[t]={}),sr=sd[id]||(sd[id]={a:0,o:0});
+    sr.a++;if(ok)sr.o++;
+    const so=new Date(Date.now()+10800000);so.setDate(so.getDate()-120);const sl=dk(so);
+    Object.keys(S).forEach(k=>{if(k<sl)delete S[k]});
+    localStorage.setItem("study_log_v1",JSON.stringify(S));
   }catch(e){}
 }
 function addDaily(ok){
@@ -548,5 +554,10 @@ $("addBtn").onclick=()=>$("adder").classList.remove("hide");
 $("closeAdd").onclick=()=>$("adder").classList.add("hide");
 $("doAdd").onclick=()=>{const t=$("bulk").value;const n=parse(t);if(n){extra=(typeof extra==="string"?extra:"")+"\n"+t;wr(XKEY,extra)}$("bulk").value="";renderStats();alert(n+"語を追加しました")};
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../../fbsync.js"></script>
+<script src="../../account.js"></script>
 </body>
 </html>

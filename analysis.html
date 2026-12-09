@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学習の分析</title>
+<style>
+:root{--blue:#2d8cf0;--blue-dk:#1b5fc0;--navy:#17365f;--sky:#e3f3ff;--gold:#ffcf33;--ok:#2aa86a;--ng:#e5483d;--mute:#35557a}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:var(--navy);min-height:100vh;line-height:1.6;
+  background:linear-gradient(180deg,#bfe5ff,#eaf6ff 40%,#fff) fixed}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 48px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.back{display:inline-block;padding:7px 14px;background:var(--navy);color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px}
+h1{font-size:22px;letter-spacing:.06em}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(30,90,160,.15)}
+.card h2{font-size:16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 small{font-size:12px;font-weight:400;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{padding:12px;border-radius:12px;background:var(--sky)}
+.kpi span{display:block;font-size:12px;color:var(--mute)}
+.kpi b{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}
+.kpi small{font-size:12px;color:var(--mute)}
+.up{color:var(--ok)}.down{color:var(--ng)}
+.goal{margin-top:10px}
+.goal .bar{height:12px;border-radius:6px;background:#dbe9f6;overflow:hidden;margin:6px 0}
+.goal .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5cc2ff,var(--blue));transition:width .5s}
+.goal.done .bar i{background:linear-gradient(90deg,#ffd75e,#e0a000)}
+.goal select{font:inherit;padding:3px 6px;border-radius:6px;border:1px solid #bcd8f0;background:#fff;color:var(--navy)}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:6px;align-items:center;justify-content:flex-end;font-size:11px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.tabs{display:inline-flex;gap:6px}
+.tab{padding:4px 12px;border:2px solid var(--blue);background:#fff;color:var(--blue-dk);font:inherit;font-size:13px;font-weight:700;border-radius:8px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--blue);color:#fff}
+.subj{display:grid;grid-template-columns:minmax(110px,170px) 1fr 74px;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.subj .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subj .tr{height:14px;border-radius:7px;background:#e6eef7;overflow:hidden}
+.subj .tr i{display:block;height:100%;border-radius:7px}
+.subj .pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.subj .pc small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.subj.weak .nm::after{content:"要復習";margin-left:6px;padding:1px 6px;border-radius:8px;background:var(--ng);color:#fff;font-size:10px;font-weight:700;vertical-align:middle}
+.wk{list-style:none;padding:0;display:grid;gap:6px}
+.wk li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--sky)}
+.wk .no{font-weight:800;color:var(--blue-dk);text-align:center}
+.wk .w{font-weight:700;word-break:break-all}
+.wk .w small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.wk .r{font-variant-numeric:tabular-nums;text-align:right;font-weight:700;color:var(--ng)}
+.wk .r small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+button.more{margin-top:10px;padding:8px 16px;border:0;background:var(--navy);color:#fff;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.empty{padding:14px;border-radius:10px;background:var(--sky);font-size:14px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="User.html">← ユーザー情報</a><a class="back" href="index.html" style="background:var(--blue)">ホーム</a><h1>学習の分析</h1></div>
+
+  <section class="card">
+    <h2>今週のまとめ <small id="weekRange"></small></h2>
+    <div class="grid" id="kpis"></div>
+    <div class="goal" id="goal">
+      <div><b>今日の目標</b>　<select id="goalSel" aria-label="1日の目標(問)"></select> 問 <span id="goalTxt"></span></div>
+      <div class="bar"><i id="goalBar"></i></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>学習カレンダー <small>直近15週間・色が濃いほどたくさん解いた日</small></h2>
+    <div id="cal"></div>
+    <div class="legend">少 <i style="background:#e6eef7"></i><i style="background:#bfe0ff"></i><i style="background:#7cc0ff"></i><i style="background:#2d8cf0"></i><i style="background:#1b5fc0"></i> 多</div>
+  </section>
+
+  <section class="card">
+    <h2>週ごとの推移 <small>棒=回答数 / 線=正答率</small></h2>
+    <div id="trend"></div>
+  </section>
+
+  <section class="card">
+    <h2>教科別の正答率
+      <span class="tabs" role="tablist"><button class="tab" id="tAll" role="tab" aria-selected="true">全期間</button><button class="tab" id="t30" role="tab" aria-selected="false">直近30日</button></span>
+    </h2>
+    <div id="subj"></div>
+    <p class="note" id="subjNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>苦手な単語 <small>間違いが多い順</small></h2>
+    <ol class="wk" id="weak"></ol>
+    <button class="more" id="more" hidden>もっと見る</button>
+  </section>
+
+  <p class="note">この端末のデータから計算しています。アカウントでログインしていると、ほかの端末のデータも合わさります(ユーザー情報ページ)。</p>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const SHIFT=3*3600*1000,p2=n=>String(n).padStart(2,"0");
+const dk=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const nowG=()=>new Date(Date.now()+SHIFT);   // 1日は午後9時に切り替わる(ほかの画面と同じ)
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const monday=d=>add(d,-((d.getDay()+6)%7));
+const LABEL={
+  eitango_stats_v2:"英単語(初級)",eitango2_stats_v1:"英単語(中級)",eitango3_stats_v1:"英単語(上級)",eijukugo_stats_v1:"英熟語",
+  kobun_stats_v1:"古文単語",kanyouku_stats_v1:"漢文単語",bungaku_stats_v1:"文学史",hyoron_stats_v1:"評論用語",
+  nihonshi_stats_v1:"日本史",kagaku_muki_stats_v1:"化学(無機)",kagaku_yuki_stats_v1:"化学(有機)",
+  kagaku_kiso_stats_v1:"化学(理論)・生物(1〜5)",seibutsu_kiso_stats_v1:"生物基礎"
+};
+const daily=rd("daily_v1",{}),study=rd("study_log_v1",{});
+const stats={};Object.keys(LABEL).forEach(k=>{const s=rd(k,null);if(s&&typeof s==="object")stats[k]=s});
+const day=key=>{const r=daily[key];return r?{a:r.ans||0,o:r.ok||0}:{a:0,o:0}};
+const pct=(o,a)=>a?Math.round(o/a*100):null;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const NS="http://www.w3.org/2000/svg";
+const sv=(t,a)=>{const e=document.createElementNS(NS,t);Object.keys(a||{}).forEach(k=>e.setAttribute(k,a[k]));return e};
+
+const today=nowG(),tk=dk(today),mon=monday(today);
+
+/* ---- 今週のまとめ ---- */
+function weekSum(start,days){let a=0,o=0,d=0;for(let i=0;i<days;i++){const r=day(dk(add(start,i)));a+=r.a;o+=r.o;if(r.a)d++}return{a,o,d}}
+const tw=weekSum(mon,((today.getDay()+6)%7)+1),lw=weekSum(add(mon,-7),7);
+$("weekRange").textContent=(mon.getMonth()+1)+"/"+mon.getDate()+" 〜 "+(add(mon,6).getMonth()+1)+"/"+add(mon,6).getDate();
+let streak=0;{let d=today;if(!day(dk(d)).a)d=add(d,-1);while(day(dk(d)).a){streak++;d=add(d,-1);if(streak>3650)break}}
+const total=Object.keys(stats).reduce((s,k)=>s+(stats[k].ans||0),0);
+const twp=pct(tw.o,tw.a),lwp=pct(lw.o,lw.a);
+function kpi(label,val,sub,cls){const k=el("div","kpi");k.appendChild(el("span","",label));const b=el("b","",val);if(cls)b.className=cls;k.appendChild(b);if(sub)k.appendChild(el("small","",sub));$("kpis").appendChild(k)}
+kpi("連続学習",streak+"日",day(tk).a?"今日も学習済み":(streak?"今日やると続きます":"今日から始めよう"));
+kpi("今週の回答数",tw.a+"問","先週 "+lw.a+"問");
+let diff="",dc="";if(twp!=null&&lwp!=null){const d=twp-lwp;diff=(d>0?"先週より +":d<0?"先週より ":"先週と同じ ")+(d?d+"ポイント":"");dc=d>0?"up":d<0?"down":""}else diff="先週のデータなし";
+kpi("今週の正答率",twp==null?"-":twp+"%",diff,dc);
+kpi("今週の学習日数",tw.d+"日","先週 "+lw.d+"日");
+kpi("累計の回答数",total.toLocaleString()+"問","");
+
+/* ---- 目標 ---- */
+const GOALS=[10,20,30,50,100,200];let goal=+rd("goal_daily_v1",30)||30;if(GOALS.indexOf(goal)<0)GOALS.push(goal),GOALS.sort((a,b)=>a-b);
+GOALS.forEach(g=>{const o=el("option","",g);o.value=g;if(g===goal)o.selected=true;$("goalSel").appendChild(o)});
+function drawGoal(){const a=day(tk).a,p=Math.min(1,a/goal);$("goalBar").style.width=(p*100)+"%";$("goal").classList.toggle("done",a>=goal);
+  $("goalTxt").textContent="… 今日 "+a+" / "+goal+"問"+(a>=goal?"(達成!)":"")}
+$("goalSel").onchange=e=>{goal=+e.target.value;try{localStorage.setItem("goal_daily_v1",String(goal))}catch(x){}drawGoal()};
+drawGoal();
+
+/* ---- 学習カレンダー ---- */
+(function(){
+  const W=15,cell=20,gap=4,left=28,top=18,w=left+W*(cell+gap),h=top+7*(cell+gap);
+  const s=sv("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":"学習カレンダー"});
+  const col=a=>!a?"#e6eef7":a<10?"#bfe0ff":a<30?"#7cc0ff":a<60?"#2d8cf0":"#1b5fc0";
+  ["月","","水","","金","","日"].forEach((t,i)=>{if(t){const x=sv("text",{x:0,y:top+i*(cell+gap)+cell*.72,"font-size":11,fill:"#35557a"});x.textContent=t;s.appendChild(x)}});
+  const start=add(mon,-7*(W-1));let lastLbl=-9;
+  for(let c=0;c<W;c++){
+    const ws=add(start,c*7);
+    if((c===0||ws.getDate()<=7)&&c-lastLbl>=3){lastLbl=c;const x=sv("text",{x:left+c*(cell+gap),y:12,"font-size":11,fill:"#35557a"});x.textContent=(ws.getMonth()+1)+"月";s.appendChild(x)}
+    for(let r=0;r<7;r++){
+      const d=add(ws,r);if(d>today)continue;
+      const k=dk(d),a=day(k).a,rc=sv("rect",{x:left+c*(cell+gap),y:top+r*(cell+gap),width:cell,height:cell,rx:4,fill:col(a)});
+      if(k===tk){rc.setAttribute("stroke","#e0a000");rc.setAttribute("stroke-width",2)}
+      const t=sv("title");t.textContent=(d.getMonth()+1)+"/"+d.getDate()+" "+a+"問"+(a?"(正答率 "+pct(day(k).o,a)+"%)":"");rc.appendChild(t);s.appendChild(rc);
+    }
+  }
+  $("cal").appendChild(s);
+})();
+
+/* ---- 週ごとの推移 ---- */
+(function(){
+  const N=12,rows=[];
+  for(let i=N-1;i>=0;i--){const st=add(mon,-7*i),r=weekSum(st,7);rows.push({st,a:r.a,p:pct(r.o,r.a)})}
+  const W=640,H=230,L=40,R=40,T=16,B=34,iw=W-L-R,ih=H-T-B,max=Math.max(10,...rows.map(r=>r.a)),bw=iw/N;
+  const s=sv("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"週ごとの回答数と正答率"});
+  [0,.5,1].forEach(f=>{const y=T+ih*(1-f);s.appendChild(sv("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"#dbe9f6"}));
+    const a=sv("text",{x:L-6,y:y+4,"text-anchor":"end","font-size":10,fill:"#35557a"});a.textContent=Math.round(max*f);s.appendChild(a);
+    const b=sv("text",{x:W-R+6,y:y+4,"font-size":10,fill:"#2aa86a"});b.textContent=Math.round(100*f)+"%";s.appendChild(b)});
+  const pts=[];
+  rows.forEach((r,i)=>{
+    const x=L+i*bw,bh=ih*r.a/max;
+    const rc=sv("rect",{x:x+bw*.18,y:T+ih-bh,width:bw*.64,height:bh,rx:3,fill:i===N-1?"#ffd75e":"#7cc0ff"});
+    const t=sv("title");t.textContent=(r.st.getMonth()+1)+"/"+r.st.getDate()+"の週: "+r.a+"問"+(r.p!=null?" / 正答率 "+r.p+"%":"");rc.appendChild(t);s.appendChild(rc);
+    if(r.p!=null)pts.push([x+bw/2,T+ih*(1-r.p/100)]);
+    if(i%2===(N-1)%2){const l=sv("text",{x:x+bw/2,y:H-14,"text-anchor":"middle","font-size":10,fill:"#35557a"});l.textContent=(r.st.getMonth()+1)+"/"+r.st.getDate();s.appendChild(l)}
+  });
+  if(pts.length>1)s.appendChild(sv("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#2aa86a","stroke-width":2.5,"stroke-linejoin":"round"}));
+  pts.forEach(p=>s.appendChild(sv("circle",{cx:p[0],cy:p[1],r:3.5,fill:"#fff",stroke:"#2aa86a","stroke-width":2})));
+  $("trend").appendChild(s);
+  const l=el("p","note","横軸は各週の月曜日。黄色の棒が今週です。");$("trend").appendChild(l);
+})();
+
+/* ---- 教科別 ---- */
+function recent30(){
+  const out={},cut=dk(add(today,-29));
+  Object.keys(study).forEach(d=>{if(d<cut)return;const m=study[d]||{};Object.keys(m).forEach(id=>{const o=out[id]||(out[id]={a:0,o:0});o.a+=m[id].a||0;o.o+=m[id].o||0})});
+  return out;
+}
+function drawSubj(mode){
+  const box=$("subj");box.textContent="";
+  let rows=[];
+  if(mode==="all")rows=Object.keys(stats).map(k=>({k,a:stats[k].ans||0,o:stats[k].ok||0}));
+  else{const r=recent30();rows=Object.keys(r).filter(k=>LABEL[k]).map(k=>({k,a:r[k].a,o:r[k].o}))}
+  rows=rows.filter(r=>r.a>0);
+  $("subjNote").textContent=mode==="all"?"生物(1〜5)は、これまで化学(理論)と同じ記録に入っています。":"直近30日の記録は、このバージョンから集め始めたため、日が経つほど増えていきます。";
+  if(!rows.length){box.appendChild(el("div","empty",mode==="all"?"まだ回答がありません。クイズを解くとここに表示されます。":"直近30日の記録がまだありません。クイズを解くと表示されます。"));return}
+  rows.sort((x,y)=>(x.o/x.a)-(y.o/y.a));
+  const weakKey=(rows.find(r=>r.a>=20)||{}).k;
+  rows.forEach(r=>{
+    const p=Math.round(r.o/r.a*100),line=el("div","subj"+(r.k===weakKey&&rows.length>1?" weak":""));
+    line.appendChild(el("div","nm",LABEL[r.k]));
+    const tr=el("div","tr"),i=el("i");i.style.width=p+"%";i.style.background=p>=80?"#2aa86a":p>=60?"#2d8cf0":"#e5483d";tr.appendChild(i);line.appendChild(tr);
+    const pc=el("div","pc",p+"%");pc.appendChild(el("small","",r.a+"問"));line.appendChild(pc);box.appendChild(line);
+  });
+}
+$("tAll").onclick=()=>{$("tAll").setAttribute("aria-selected","true");$("t30").setAttribute("aria-selected","false");drawSubj("all")};
+$("t30").onclick=()=>{$("t30").setAttribute("aria-selected","true");$("tAll").setAttribute("aria-selected","false");drawSubj("30")};
+drawSubj("all");
+
+/* ---- 苦手な単語 ---- */
+const words=[];
+Object.keys(stats).forEach(k=>{const w=stats[k].w||{};Object.keys(w).forEach(x=>{const v=w[x],n=v.n||0,c=v.c||0;if(n>0)words.push({k,x,n,c,r:n/(n+c)})})});
+words.sort((a,b)=>b.r-a.r||b.n-a.n);
+let shown=0;
+function more(){
+  const ol=$("weak"),next=Math.min(words.length,shown+(shown?30:20));
+  for(;shown<next;shown++){
+    const w=words[shown],li=el("li"),w1=el("div","w",w.x);w1.appendChild(el("small","",LABEL[w.k]));
+    li.appendChild(el("div","no",shown+1));li.appendChild(w1);
+    const r=el("div","r",Math.round(w.r*100)+"%");r.appendChild(el("small","","間違い"+w.n+"/"+(w.n+w.c)+"回"));li.appendChild(r);ol.appendChild(li);
+  }
+  $("more").hidden=shown>=words.length;
+}
+if(!words.length){$("weak").parentNode.insertBefore(el("div","empty","間違えた単語はまだありません。"),$("weak"));$("weak").remove()}
+else more();
+$("more").onclick=more;
+})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="fbsync.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

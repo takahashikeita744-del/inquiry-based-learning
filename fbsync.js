@@ -1,4 +1,4 @@
-/* ランキング・お知らせ用: Firebase(Firestore)との同期。index.html / ranking.html / mail.html が読み込みます。
+/* ランキング・お知らせ用: Firebase(Firestore)との同期。index.html / ranking.html / mail.html / mission.html と各クイズが読み込みます。
    ・1日の切り替わりは「午後9時」です(日付を3時間ずらして数えています: SHIFT)。
    ・コインの増減は各クイズページが localStorage の coin_log_v1 に日付ごとに記録します。
    ・その記録(直近70日)をそのまま Firestore の players コレクションに送り、日間・週間・月間の合計は
@@ -12,7 +12,8 @@
     messagingSenderId:"707691236123",
     appId:"1:707691236123:web:629f20f5fe1f4bc952e1be"
   };
-  var COL="players",SHIFT=3*3600*1000,MAIL_KEY="mail_v1",WD=["日","月","火","水","木","金","土"];
+  var COL="players",SHIFT=3*3600*1000,DAILY_MAX=30000,   // DAILY_MAX: 1日に獲得できるコインの上限。これを超えた日は不正とみなして数えません(Firestoreのルールと同じ値にしてください)
+      MAIL_KEY="mail_v1",WD=["日","月","火","水","木","金","土"];
   function gnow(){return new Date(Date.now()+SHIFT)}
   function p2(n){return String(n).padStart(2,"0")}
   function ymd(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
@@ -63,7 +64,7 @@
   }
   function sumLog(log,type,ref){
     var s=0,n=0;
-    Object.keys(log||{}).forEach(function(k){if(inPeriod(type,k,ref)){s+=+log[k]||0;n++}});
+    Object.keys(log||{}).forEach(function(k){if(inPeriod(type,k,ref)){var v=+log[k]||0;if(v>DAILY_MAX)v=0;s+=v;n++}});
     return{sum:s,n:n};
   }
   // 実際の時刻での期間の始まりと終わり(どれも午後9時)
@@ -94,20 +95,39 @@
     if(!firebase.apps.length)firebase.initializeApp(CFG);
     db=firebase.firestore();return db;
   }
-  function sync(){return iconP().then(syncWith)}
-  function syncWith(ic){
-    var s=sums(),ref=init().collection(COL).doc(pid()),L=myLog();
-    var ks=Object.keys(L).sort().slice(-70),log={};ks.forEach(function(k){log[k]=L[k]});
-    var full={name:name(),weekKey:s.weekKey,weekCoins:s.weekCoins,monthKey:s.monthKey,monthCoins:s.monthCoins,updated:Date.now(),icon:ic,log:log};
-    var noLog=JSON.parse(JSON.stringify(full));delete noLog.log;
-    var base=JSON.parse(JSON.stringify(noLog));delete base.icon;
-    // Firestore のルールが新しい項目をまだ許していないときは、項目を減らして送り直す
-    return ref.set(full).catch(function(e){
-      if(!(e&&e.code==="permission-denied"))throw e;
-      return ref.set(noLog).catch(function(e2){
-        if(!(e2&&e2.code==="permission-denied"))throw e2;
-        return ref.set(base);
+  // ---- 匿名ログイン(ドキュメントIDをログインのIDにして、自分の記録だけ書けるようにします) ----
+  var authP=null;
+  function ensureAuth(){
+    if(!authP){
+      authP=new Promise(function(res,rej){
+        init();
+        if(!firebase.auth)return rej(new Error("Firebase Auth を読み込めませんでした"));
+        var a=firebase.auth(),un=a.onAuthStateChanged(function(u){
+          un();
+          if(u)res(u.uid);else a.signInAnonymously().then(function(c){res(c.user.uid)},rej);
+        },rej);
       });
+      authP.catch(function(){authP=null});
+    }
+    return authP.then(function(uid){try{localStorage.setItem("player_id_v1",uid)}catch(e){}return uid});
+  }
+  // 送信は1つずつ順番に行います(クイズが終わるたびに送るため)
+  var q=Promise.resolve();
+  function sync(){
+    function run(){return iconP().then(syncWith)}
+    q=q.then(run,run);return q;
+  }
+  function syncSoon(){sync().catch(function(){})}
+  // 今日と昨日の分だけを送ります(古い日はサーバーに残っているものを使い、70日より古い日は消します)
+  function syncWith(ic){
+    var s=sums(),L=myLog(),g=gnow(),t=ymd(g),y=ymd(new Date(g.getFullYear(),g.getMonth(),g.getDate()-1)),lg={},i;
+    lg[t]=Math.min(Math.round(+L[t]||0),DAILY_MAX);
+    if(L[y]!=null)lg[y]=Math.min(Math.round(+L[y]||0),DAILY_MAX);
+    for(i=71;i<=90;i++)lg[ymd(new Date(g.getFullYear(),g.getMonth(),g.getDate()-i))]=firebase.firestore.FieldValue.delete();
+    var doc={name:name(),weekKey:s.weekKey,weekCoins:s.weekCoins,monthKey:s.monthKey,monthCoins:s.monthCoins,
+      updated:Date.now(),icon:ic,log:lg,ts:firebase.firestore.FieldValue.serverTimestamp()};
+    return ensureAuth().then(function(uid){
+      return init().collection(COL).doc(uid).set(doc,{merge:true});
     }).then(function(){return s});
   }
   function fetchAll(){
@@ -158,7 +178,9 @@
       return mailUnread();
     });
   }
-  window.FB={sync:sync,fetchAll:fetchAll,sums:sums,pid:pid,name:name,gnow:gnow,ymd:ymd,weekKey:weekKey,monthKey:monthKey,
+  // 自分のランキング記録を消す(ゲストのまま別の端末のアカウントにログインするときに、二重表示を防ぐため)
+  function deleteMine(){return ensureAuth().then(function(uid){return init().collection(COL).doc(uid).delete()})}
+  window.FB={init:init,ensureAuth:ensureAuth,deleteMine:deleteMine,sync:sync,syncSoon:syncSoon,fetchAll:fetchAll,sums:sums,pid:pid,name:name,gnow:gnow,ymd:ymd,weekKey:weekKey,monthKey:monthKey,
     valueOf:valueOf,bounds:bounds,fmtT:fmtT,collectAwards:collectAwards,
     mailList:mailList,mailSave:mailSave,mailUnread:mailUnread,mailSeed:mailSeed};
 })();

@@ -466,7 +466,7 @@ const KEY="kagaku_yuki_stats_v1",XKEY="kagaku_yuki_extra_v1",CKEY="coins_v1";
 // ===== ミッション用の記録: 1回答ごとに、日付・教科ごとの回答数と正解数を残す =====
 // コインを一度だけ0に戻す(戻したあとは印が付き、二度とは戻りません)
 try{if(!localStorage.getItem("coins_reset_v2")){localStorage.setItem("coins_v1","0");localStorage.setItem("coins_reset_v2","1")}}catch(e){}
-function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l))}catch(e){}}
+function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l));try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}}catch(e){}}
 function missionLog(id,ok){
   try{
     const p=n=>String(n).padStart(2,"0"),dk=d=>d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
@@ -476,6 +476,12 @@ function missionLog(id,ok){
     const old=new Date(Date.now()+10800000);old.setDate(old.getDate()-21);const lim=dk(old);
     Object.keys(L).forEach(k=>{if(k<lim)delete L[k]});
     localStorage.setItem("mission_log_v1",JSON.stringify(L));
+    // 学習の分析用: 日ごと・クイズごとの回答数(a)と正解数(o)を120日分残す
+    const S=JSON.parse(localStorage.getItem("study_log_v1"))||{},sd=S[t]||(S[t]={}),sr=sd[id]||(sd[id]={a:0,o:0});
+    sr.a++;if(ok)sr.o++;
+    const so=new Date(Date.now()+10800000);so.setDate(so.getDate()-120);const sl=dk(so);
+    Object.keys(S).forEach(k=>{if(k<sl)delete S[k]});
+    localStorage.setItem("study_log_v1",JSON.stringify(S));
   }catch(e){}
 }
 function addDaily(ok){
@@ -658,5 +664,10 @@ $("addBtn").onclick=()=>$("adder").classList.remove("hide");
 $("closeAdd").onclick=()=>$("adder").classList.add("hide");
 $("doAdd").onclick=()=>{const t=$("bulk").value;const n=parse(t);if(n){extra=(typeof extra==="string"?extra:"")+"\n"+t;wr(XKEY,extra)}$("bulk").value="";renderStats();alert(n+"語を追加しました")};
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../../fbsync.js"></script>
+<script src="../../account.js"></script>
 </body>
 </html>

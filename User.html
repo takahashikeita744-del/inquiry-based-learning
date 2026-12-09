@@ -78,6 +78,21 @@ main{max-width:760px;margin:0 auto;padding:14px 16px calc(210px + env(safe-area-
 .note{font-size:.8rem;color:#35557a;margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 
+
+/* アカウント */
+.acc-state{font-size:.9rem;margin:0 0 10px;line-height:1.6}
+.acc-state b{color:var(--blue-dk)}
+.acc-form{display:grid;gap:8px;max-width:420px}
+.acc-form label{font-weight:700;font-size:.85rem}
+.acc-form input{width:100%;padding:9px;border:1px solid #bcd8f0;border-radius:8px;background:#fff;color:var(--navy);font:inherit}
+.acc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.acc-btns button{padding:9px 16px;font-size:.9rem}
+.acc-link{background:none;border:0;box-shadow:none;color:var(--blue-dk);text-decoration:underline;padding:4px 0;font-weight:400;font-size:.8rem;border-radius:0}
+.acc-msg{min-height:1.4em;margin:8px 0 0;font-size:.85rem}
+.acc-msg.err{color:#b32}.acc-msg.ok{color:#1a7a3a}
+.acc-go{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--navy)}
+.acc-go span{font-size:.85rem;color:#35557a}
+
 /* 左下: 名前変更 */
 .rename{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;max-width:calc(100% - 32px)}
 button{font:inherit;cursor:pointer;font-weight:700;border-radius:12px;border:2px solid #fff;background:linear-gradient(160deg,#5cb2ff,var(--blue-dk));color:#fff;padding:10px 20px;box-shadow:0 0 0 2px var(--blue),0 4px 8px rgba(30,90,160,.3);transition:transform .15s}
@@ -114,6 +129,38 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-o
         </div>
       </div>
     </div>
+  </section>
+
+  <a class="card acc-go" href="analysis.html" style="display:flex">
+    <div><h2 style="margin:0">学習の分析を見る</h2><span>連続日数・学習カレンダー・教科別の正答率・苦手な単語</span></div>
+    <b style="font-size:1.6rem;color:var(--blue-dk)">›</b>
+  </a>
+
+  <section class="card" id="accCard">
+    <h2>アカウント(ほかの端末でも続ける)</h2>
+    <p class="acc-state" id="accState">確認しています…</p>
+    <div id="accGuest" hidden>
+      <div class="acc-form">
+        <label for="accMail">メールアドレス</label>
+        <input id="accMail" type="email" autocomplete="email" inputmode="email">
+        <label for="accPw">パスワード(6文字以上)</label>
+        <input id="accPw" type="password" autocomplete="current-password">
+        <div class="acc-btns">
+          <button type="button" id="accUp">新規登録(いまのデータを引き継ぐ)</button>
+          <button type="button" class="ghost" id="accIn">ログイン</button>
+        </div>
+        <button type="button" class="acc-link" id="accReset">パスワードを忘れたとき</button>
+      </div>
+      <p class="note">登録しなくても、いままでどおりゲストのまま遊べます。登録すると、成績・コイン・追加した単語などがクラウドに保存され、別の端末でログインすると続きから遊べます。すでに遊んでいる人も、途中から登録できます。</p>
+    </div>
+    <div id="accMember" hidden>
+      <div class="acc-btns">
+        <button type="button" id="accSync">今すぐ同期</button>
+        <button type="button" class="ghost" id="accOut">ログアウト</button>
+      </div>
+      <p class="note">クイズが終わるたびに自動で保存されます。ログアウトすると、この端末はゲストに戻ります(この端末のデータは残ります。ランキングの記録は新しくなります)。</p>
+    </div>
+    <p class="acc-msg" id="accMsg" role="status"></p>
   </section>
 
   <section class="card">
@@ -285,6 +332,40 @@ for(let i=5;i>=0;i--){
   labels.appendChild(lb);
 }
 requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(([b,p])=>{b.style.height=p+"%"})));
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="fbsync.js"></script>
+<script src="account.js"></script>
+<script>
+/* ---- アカウント(登録・ログイン・同期) ---- */
+(function(){
+  const $=id=>document.getElementById(id);
+  function msg(t,kind){const m=$("accMsg");m.textContent=t||"";m.className="acc-msg"+(kind?" "+kind:"")}
+  function busy(b){["accUp","accIn","accSync","accOut","accReset"].forEach(i=>{const e=$(i);if(e)e.disabled=b})}
+  function fmt(t){if(!t)return "まだ同期していません";const d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
+  function render(){
+    const member=ACC.isMember();
+    $("accGuest").hidden=member;$("accMember").hidden=!member;
+    $("accState").innerHTML=member?"ログイン中: <b>"+ACC.email().replace(/[<>&]/g,"")+"</b><br>最後の同期: "+fmt(ACC.lastSync()):"いまは<b>ゲスト</b>です(この端末だけに保存されています)。";
+  }
+  if(!window.ACC){$("accState").textContent="アカウント機能を読み込めませんでした(ネットにつながっているか確認してください)。";return}
+  ACC.onChange(render);
+  setTimeout(render,1500);   // 通信が遅いとき用: 認証の確認がなかなか返らなくても、ゲストの表示にする
+  function creds(){const e=$("accMail").value.trim(),p=$("accPw").value;if(!e||!p){msg("メールアドレスとパスワードを入力してください。","err");return null}return{e,p}}
+  function done(r,t){busy(false);render();msg(t,"ok");if(r&&r.changed)setTimeout(()=>location.reload(),900)}
+  function fail(e){busy(false);msg(ACC.errText(e),"err")}
+  $("accUp").onclick=()=>{const c=creds();if(!c)return;busy(true);msg("登録しています…");
+    ACC.signUp(c.e,c.p).then(r=>done(r,"登録しました。いまのデータをクラウドに保存しました。")).catch(fail)};
+  $("accIn").onclick=()=>{const c=creds();if(!c)return;busy(true);msg("ログインしています…");
+    ACC.signIn(c.e,c.p).then(r=>done(r,"ログインしました。この端末のデータとクラウドのデータを合わせました。")).catch(fail)};
+  $("accReset").onclick=()=>{const e=$("accMail").value.trim();if(!e){msg("上にメールアドレスを入れてから押してください。","err");return}
+    busy(true);ACC.resetPassword(e).then(()=>{busy(false);msg("パスワードを再設定するメールを送りました。","ok")}).catch(fail)};
+  $("accSync").onclick=()=>{busy(true);msg("同期しています…");
+    ACC.syncNow(true).then(r=>done(r,"同期しました。")).catch(fail)};
+  $("accOut").onclick=()=>{busy(true);ACC.signOut().then(()=>{busy(false);render();msg("ログアウトしました。","ok")}).catch(fail)};
+})();
 </script>
 <script src="bg.js"></script>
 </body>
