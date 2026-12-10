@@ -295,7 +295,7 @@ function readStats(k){
   catch(e){return {ans:0,ok:0,rounds:0}}
 }
 (function(){
-  const list=["eitango_stats_v2","eitango2_stats_v1","eitango3_stats_v1","kobun_stats_v1","bungaku_stats_v1","hyoron_stats_v1","nihonshi_stats_v1","sekaishi_stats_v1","kagaku_muki_stats_v1","kagaku_yuki_stats_v1","kagaku_kiso_stats_v1","seibutsu_kiso_stats_v1","kanyouku_stats_v1","eijukugo_stats_v1","grammar_stats_v1"].map(readStats);
+  const list=["eitango_stats_v2","eitango2_stats_v1","eitango3_stats_v1","kobun_stats_v1","bungaku_stats_v1","hyoron_stats_v1","nihonshi_stats_v1","sekaishi_stats_v1","kagaku_muki_stats_v1","kagaku_yuki_stats_v1","kagaku_kiso_stats_v1","seibutsu_kiso_stats_v1","kanyouku_stats_v1","eijukugo_stats_v1","grammar1_stats_v1","grammar2_stats_v1","grammar3_stats_v1","seibutu_stats_v1"].map(readStats);
   const sum=k=>list.reduce((s,x)=>s+x[k],0);
   const ans=sum("ans"),ok=sum("ok"),rounds=sum("rounds");
   const p=ans?Math.round(ok/ans*100):0;

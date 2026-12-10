@@ -93,7 +93,11 @@ const SUBJECTS=[
     {icon:"英",name:"単語（初級）",sel:"English_file/English(1).html",inp:"English_file/English(1)_Input.html"},
     {icon:"英",name:"単語（中級）",sel:"English_file/English(2).html",inp:"English_file/English(2)_Input.html"},
     {icon:"英",name:"単語（上級）",sel:"English_file/English(3).html",inp:"English_file/English(3)_Input.html"},
-    {icon:"熟",name:"英熟語",sel:"English_file/English_Jukugo.html",inp:"English_file/English_Jukugo_Input.html"}
+    {icon:"熟",name:"英熟語",sel:"English_file/English_Jukugo.html",inp:"English_file/English_Jukugo_Input.html"},
+    // 英文法(2段目): row:2 で単語の列の下に並びます。tag:"NEW" の印が付きます。
+    {icon:"英",name:"文法（初級）",row:2,tag:"NEW",sel:"Grammar_file/Grammar(1).html",inp:"Grammar_file/Grammar(1)_Input.html"},
+    {icon:"英",name:"文法（中級）",row:2,tag:"NEW",sel:"Grammar_file/Grammar(2).html",inp:"Grammar_file/Grammar(2)_Input.html"},
+    {icon:"英",name:"文法（上級）",row:2,tag:"NEW",sel:"Grammar_file/Grammar(3).html",inp:"Grammar_file/Grammar(3)_Input.html"}
   ]},
   {name:"国語",items:[
     {icon:"古",name:"古文単語",img:"Cobun.png",sel:"Japanese_file/Kobun.html",inp:"Japanese_file/Kobun_Input.html"},
@@ -112,9 +116,6 @@ const SUBJECTS=[
     {icon:"生",name:"生物(遺伝情報)",img:"Seibutu.png",sel:"Seibutu_file/Seibutu(3).html",inp:"Seibutu_file/Seibutu(3)_Sel.html"},
     {icon:"生",name:"生物(環境応答)",img:"Seibutu.png",sel:"Seibutu_file/Seibutu(4).html",inp:"Seibutu_file/Seibutu(4)_Sel.html"},
     {icon:"生",name:"生物(生態と環境)",img:"Seibutu.png",sel:"Seibutu_file/Seibutu(5).html",inp:"Seibutu_file/Seibutu(5)_Sel.html"}
-  ]},
-  {name:"文法",items:[
-    {icon:"文",name:"文法(4択)",sel:"Grammar_file/Grammar.html",inp:""}
   ]},
   {name:"日本史",items:[
     {icon:"日",name:"古代",sel:"history_file/Nihonshi_Kodai_Sel.html",inp:"history_file/Nihonshi_Kodai.html"},
@@ -150,20 +151,22 @@ function render(){
   SUBJECTS.forEach(sub=>{
     const sec=document.createElement("section");sec.className="subject";
     const h=document.createElement("h2");h.textContent=sub.name;sec.appendChild(h);
-    const row=document.createElement("div");row.className="row";
+    const rows={};
+    const rowOf=n=>rows[n]||(rows[n]=document.createElement("div"),rows[n].className="row",rows[n]);
     sub.items.forEach(o=>{
+      const row=rowOf(o.row||1);
       const href=o[mode],ready=!!href;
       const el=document.createElement(ready?"a":"div");
       el.className="item"+(ready?"":" off");
       if(ready)el.href=DIR+href;else el.setAttribute("aria-disabled","true");
-      if(ready){const t=document.createElement("span");t.className="tag";t.textContent="PLAY";el.appendChild(t)}
+      if(o.tag){const t=document.createElement("span");t.className="tag";t.textContent=o.tag;el.appendChild(t)}
       const ico=document.createElement("div");ico.className="ico";ico.textContent=o.icon;el.appendChild(ico);
       setIconImage(ico,o.img||SUBJECT_IMG[sub.name]);
       const nm=document.createElement("div");nm.className="nm";nm.textContent=o.name;
       if(!ready){const s=document.createElement("small");s.textContent="準備中";nm.appendChild(s)}
       el.appendChild(nm);row.appendChild(el);
     });
-    sec.appendChild(row);root.appendChild(sec);
+    Object.keys(rows).sort().forEach(n=>sec.appendChild(rows[n]));root.appendChild(sec);
   });
 }
 document.querySelectorAll(".mode button").forEach(b=>b.addEventListener("click",()=>{
