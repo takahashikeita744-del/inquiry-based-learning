@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文法4択クイズ</title>
+<style>
+:root{--blue:#2d8cf0;--blue-dk:#1b5fc0;--navy:#17365f;--sky:#e3f3ff;--red:#e11d2e;--ok:#1f9d63;--ng:#d6453b;--okbg:rgba(220,250,234,.92);--ngbg:rgba(255,230,226,.94)}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:var(--navy);background:var(--sky);line-height:1.6}
+
+/* 背景画像(ホームと同じ) */
+.bg{position:fixed;inset:0;z-index:-1;background:url("../../picture/background.png") center/cover no-repeat,linear-gradient(160deg,#b9e3ff 0%,#e9f6ff 55%,#fff 100%)}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.18)}
+
+/* 上のバー */
+.head{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:14px 16px 0}
+.back{display:inline-block;padding:7px 20px;background:rgba(255,255,255,.78);color:var(--navy);text-decoration:none;font-weight:700;border-left:6px solid var(--blue);box-shadow:0 4px 14px rgba(30,90,160,.2);backdrop-filter:blur(6px);transform:skewX(-8deg)}
+.back span,.ttl span{display:inline-block;transform:skewX(8deg)}
+.back:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.ttl{padding:8px 22px;background:rgba(45,140,240,.88);color:#fff;font-weight:700;letter-spacing:.06em;box-shadow:0 4px 14px rgba(30,90,160,.2);transform:skewX(-8deg)}
+
+main{max-width:760px;margin:0 auto;padding:14px 16px 48px}
+
+/* パネル(半透明) ← .72 を小さくするともっと透ける */
+.card{background:rgba(255,255,255,.72);border:2px solid rgba(255,255,255,.9);border-left:8px solid var(--blue);border-radius:4px 18px 4px 18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,90,160,.18);backdrop-filter:blur(8px)}
+label{display:block;margin:10px 0 4px;font-weight:700;font-size:.9rem}
+select,textarea{width:100%;padding:9px;border:1px solid #bcd8f0;border-radius:8px;background:rgba(255,255,255,.88);color:var(--navy);font:inherit}
+
+/* ボタン */
+button{font:inherit;cursor:pointer;font-weight:700;border-radius:12px;border:2px solid #fff;background:linear-gradient(160deg,#5cb2ff,var(--blue-dk));color:#fff;padding:10px 20px;margin-right:6px;box-shadow:0 0 0 2px var(--blue),0 4px 8px rgba(30,90,160,.3);transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+button.ghost{background:rgba(255,255,255,.8);color:var(--blue-dk)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+/* 問題 */
+.q{font-size:2.2rem;font-weight:700;text-align:center;margin:14px 0;padding:14px 10px;background:rgba(255,255,255,.6);border-top:3px solid var(--blue);border-bottom:3px solid var(--blue);word-break:break-word}
+
+/* 9択 */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+.opt{margin:0;padding:14px 6px;text-align:center;color:var(--navy);background:rgba(255,255,255,.88);border:2px solid rgba(255,255,255,.95);border-left:6px solid var(--blue);border-radius:4px 14px 4px 14px;box-shadow:0 2px 6px rgba(30,90,160,.2)}
+.opt:hover{background:#fff}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ng{background:var(--ngbg);border-color:var(--ng)}
+
+/* 進み具合 */
+.meta{display:flex;justify-content:space-between;color:#35557a;font-weight:700;font-size:.85rem;margin-bottom:6px}
+.bar{height:8px;background:rgba(255,255,255,.75);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#5cc2ff)}
+
+.big{font-size:2.2rem;font-weight:700;text-align:center;color:var(--blue-dk)}
+.ety{margin-top:14px;padding:12px;border-left:6px solid var(--ng);background:var(--ngbg);border-radius:4px 12px 4px 12px}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0}
+.stat b{font-size:1.5rem;display:block;color:var(--blue-dk)}
+li{margin:4px 0}.hide{display:none}.sub{color:#35557a;font-size:.85rem}
+
+/* ○と×のエフェクト */
+#fx{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:9}
+.mark{position:relative;width:42vmin;height:42vmin;animation:pop .4s ease-out forwards}
+.mark.o{border:3.2vmin solid var(--red);border-radius:50%}
+.mark.x::before,.mark.x::after{content:"";position:absolute;left:50%;top:-4%;width:3.6vmin;height:108%;margin-left:-1.8vmin;background:var(--blue);border-radius:2vmin;transform:rotate(45deg)}
+.mark.x::after{transform:rotate(-45deg)}
+@keyframes pop{0%{transform:scale(.1);opacity:0}35%{transform:scale(1.05);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mark{animation:fade .4s forwards}@keyframes fade{0%,70%{opacity:1}100%{opacity:0}}}
+
+/* コイン */
+.coinline{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 2px;font-size:2.4rem;font-weight:700}
+.coin{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffcf33 55%,#d99a00);border:.06em solid #b87800;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.coin::after{content:"";position:absolute;inset:22%;border:.05em solid rgba(150,95,0,.55);border-radius:50%}
+.coinline.gain{color:#c98a00}
+.coinline.gain .coin{animation:spin 1s ease-out}
+.coinline.loss{color:var(--blue-dk);animation:shake .4s}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(720deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.cdetail{text-align:center;color:#35557a;font-size:.9rem;margin-bottom:10px}
+.cfly{position:fixed;left:50%;top:38%;font-size:26px;pointer-events:none;z-index:9;animation:fly 1.3s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}45%{transform:translate(calc(var(--dx)*.7),var(--up)) scale(1)}100%{transform:translate(var(--dx),var(--dn)) scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cfly{display:none}.coinline.gain .coin,.coinline.loss{animation:none}}
+/* コイン演出をひかえめに */
+.coinline{font-size:1.5rem}
+.coinline.gain .coin{animation:none}
+.coinline.loss{animation:none}
+.cfly{font-size:13px;animation:fly2 .9s ease-out forwards}
+@keyframes fly2{0%{transform:translate(0,0);opacity:0}20%{opacity:.7}100%{transform:translate(var(--dx),var(--dn));opacity:0}}
+
+/* 文法クイズ(4択+解説) */
+.q{font-size:1.35rem;text-align:left;line-height:1.8;padding:14px 16px}
+.opts{grid-template-columns:1fr}
+.opt{text-align:left;padding:13px 16px;font-size:1.05rem;line-height:1.6}
+.ety.good{border-left-color:var(--ok);background:var(--okbg)}
+.ety b{display:block;margin-bottom:4px}
+.fmt{font-size:.85rem;background:rgba(255,255,255,.7);border-radius:8px;padding:8px 10px;margin:6px 0;word-break:break-all}
+#wrongBox li{margin:10px 0}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="head">
+  <a class="back" href="../../index.html"><span>‹ ホーム</span></a>
+  <div class="ttl"><span>文法 4択クイズ</span></div>
+</header>
+
+<main>
+
+<section id="setup" class="card">
+  <b>これまでの成績</b>
+  <div class="stat"><div><b id="stRate">-</b>正答率</div><div><b id="stAns">0</b>回答数</div><div><b id="stRound">0</b>プレイ回数</div></div>
+  <div id="weak"></div>
+  <label for="num">問題数</label>
+  <select id="num"><option>10</option><option>20</option><option>50</option><option value="9999">全部</option></select>
+  <p class="sub" id="count"></p>
+  <button id="start">スタート</button>
+  <button class="ghost" id="reviewBtn" disabled>苦手だけ出題</button>
+  <button class="ghost" id="addBtn">問題を追加</button>
+</section>
+
+<section id="adder" class="card hide">
+  <b>問題を追加</b>
+  <p class="sub">1行に1問。次の順に書いて貼り付けます(解説は省略可)。<b>正解は、いちばん最初の選択肢</b>に書いてください(画面では、並びが毎回入れ替わります)。</p>
+  <div class="fmt">問題 / 選択肢1(正解) / 選択肢2 / 選択肢3 / 選択肢4 / 解説</div>
+  <p class="sub">例: She ( ) to school every day./goes/go/going/gone/主語が三人称単数なので s が付きます<br>区切りは「/」のほか、タブ(Excelからそのまま貼り付け)や「|」も使えます。</p>
+  <textarea id="bulk" rows="6"></textarea>
+  <p><button id="doAdd">追加</button><button class="ghost" id="closeAdd">閉じる</button></p>
+</section>
+
+<section id="quiz" class="card hide">
+  <div class="meta"><span id="prog"></span><span id="score"></span></div>
+  <div class="bar"><i id="barf" style="width:0"></i></div>
+  <div class="q" id="qtext"></div>
+  <div class="opts" id="opts"></div>
+  <div class="ety hide" id="ety"></div>
+  <p style="text-align:right"><button id="next" class="hide">次へ</button></p>
+</section>
+
+<section id="result" class="card hide">
+  <div class="big" id="final"></div>
+  <p id="msg" style="text-align:center"></p>
+  <div class="coinline" id="coinline"><span class="coin"></span><span id="coinNum">+0</span></div>
+  <div class="cdetail" id="cdetail"></div>
+  <div id="wrongBox"></div>
+  <button id="again">トップへ</button>
+  <button class="ghost" id="retry">間違えた問題だけやり直す</button>
+</section>
+</main>
+<div id="fx" aria-hidden="true"></div>
+
+<script>
+// ===== 文法クイズのデータ =====
+
+const RAW=`
+I (　　　) him for three years before I moved to Tokyo./had known/know/have known/knew/過去のある時点より前から続いていた状態を表すため過去完了形を使う。
+If I (　　　) more time, I could help you with your homework./had/have/had had/will have/現在の事実に反する仮定を表す仮定法過去。If節では過去形を使う。
+He is too young (　　　) such a difficult problem./to solve/solve/solving/solved/too ... to doで「あまりに〜なので…できない」という意味になる。
+I remember (　　　) the door before I left home./locking/lock/to lock/locked/remember doingは「〜したことを覚えている」という意味。
+The girl (　　　) under the tree is my sister./sitting/sat/is sitting/sits/現在分詞の後置修飾。sitting under the treeがgirlを修飾する。
+This is the house (　　　) I was born./where/which/what/who/whereは場所を表す関係副詞で、後ろには完全な文が続く。
+This book is much (　　　) than I expected./more interesting/interesting/most interesting/the most interesting/interestingの比較級はmore interesting。muchは比較級を強調する。
+The meeting (　　　) because of the heavy snow./was canceled/canceled/has canceled/has been canceling/会議は中止される側なので受動態を使う。過去の出来事なのでwas canceled。
+(　　　) he was tired, he continued working./Although/Despite/Because of/In spite/Althoughは接続詞なので後ろに主語と動詞を伴う文が続く。
+I couldn't help (　　　) when I heard the funny story./laughing/laugh/to laugh/laughed/cannot help doingで「〜せずにはいられない」という意味。
+By the time we arrived at the station, the train (　　　)./had left/leaves/has left/was leaving/駅に到着した時点より前に電車が出発しているため過去完了形を使う。
+You (　　　) have told me the truth. I wouldn't have been angry./should/must/can/may/should have＋過去分詞で「〜すべきだったのに」という意味。
+He seems (　　　) the answer to the question./to know/know/knowing/known/seem to doで「〜するように思われる」という意味。
+She is looking forward to (　　　) you again./seeing/see/have seen/be seen/look forward toのtoは前置詞なので後ろには動名詞が続く。
+(　　　) tired, he went to bed early./Feeling/Feel/Felt/To feel/Feeling tiredは分詞構文で理由を表す。
+I have a friend (　　　) father is a famous doctor./whose/who/whom/which/whoseは所有格の関係代名詞で、後ろに名詞が続く。
+No other student in my class is (　　　) than Ken./taller/tall/as tall/the tallest/No other ... 比較級 thanで「〜より…なものはほかにない」という意味。
+This novel is said (　　　) by a famous writer./to have been written/to write/to have written/to be written/過去に書かれたという受動・完了の意味を表すためto have been writtenを使う。
+I will not go out (　　　) it stops raining./unless/if/because/although/unlessは「〜しない限り」という意味。
+It was yesterday (　　　) I met her at the library./that/which/when/where/It is ... thatの強調構文でyesterdayを強調している。
+I (　　　) English for five years by the time I graduate from high school./will have studied/will study/have studied/had studied/by the time以下が未来の時点なので未来完了形を使う。
+If I had taken your advice, I (　　　) such a mistake./would not have made/would not make/will not make/did not make/仮定法過去完了。過去の事実に反する仮定を表す。
+He was the first person (　　　) the news./to hear/hear/hearing/heard/the first person to doで「最初に〜する人」という意味。
+I regret (　　　) you that your application was rejected./to tell/tell/telling/told/regret to doは「残念ながら〜する」という意味。
+The book (　　　) on the desk belongs to my brother./lying/lain/laying/lied/lieは「横たわる」という意味の自動詞。現在分詞lyingがbookを修飾する。
+This is the reason (　　　) I decided to study abroad./why/which/where/what/reasonを先行詞とする関係副詞whyを使う。
+The more you practice, (　　　) you will become./the better/the good/better/the best/The＋比較級 ..., the＋比較級 ...で「〜すればするほど…」という意味。
+My father made me (　　　) my room before going out./clean/to clean/cleaning/cleaned/make＋目的語＋動詞の原形で「人に〜させる」という意味。
+(　　　) the heavy rain, the game was not canceled./Despite/Although/Because/Even/Despiteは前置詞なので後ろには名詞が続く。
+Never (　　　) such a beautiful sunset./have I seen/I have seen/I saw/did I have seen/Neverが文頭に来る否定語の倒置。助動詞haveを主語の前に置く。
+I wish I (　　　) how to speak French./knew/know/have known/will know/I wish＋仮定法過去で現在の事実と異なる願望を表す。
+You (　　　) be tired after such a long journey./must/should have/cannot/would/mustは強い推量で「〜に違いない」という意味。
+She studied hard so as (　　　) the examination./to pass/pass/passing/passed/so as to doで「〜するために」という目的を表す。
+He narrowly escaped (　　　) by the falling tree./being killed/kill/to kill/to be killed/escape doingで「〜を免れる」。動名詞の受動態being killedを使う。
+(　　　) from the top of the mountain, the city looks beautiful./Seen/Seeing/Having seen/To see/過去分詞による分詞構文で受動の意味を表す。
+I don't know the reason (　　　) he refused the offer./why/which/where/what/reasonを先行詞とする関係副詞whyを使う。
+This problem is twice as difficult (　　　) that one./as/than/from/to/twice as＋原級＋asで「〜の2倍…」という意味。
+My mother had me (　　　) the dishes after dinner./wash/to wash/washing/washed/have＋目的語＋動詞の原形で「人に〜してもらう」という意味。
+It is no use (　　　) about something you cannot change./worrying/worry/to worry/worried/It is no use doingで「〜しても無駄だ」という意味。
+It was not until midnight (　　　) he finished his homework./that/which/when/where/It was not until ... that ...で「〜して初めて…した」という意味。
+I (　　　) this book twice, so I know what happens at the end./have read/read/had read/am reading/過去から現在までの経験を表すため現在完了形を使う。
+When I got home, my mother (　　　) dinner./was cooking/cooks/has cooked/will cook/過去のある時点で進行中だった動作を表すため過去進行形を使う。
+She (　　　) in this city since she was born./has lived/lives/lived/had lived/sinceは起点を表し、現在までの継続なので現在完了形を使う。
+I will call you as soon as I (　　　) at the airport./arrive/will arrive/arrived/am arriving/時や条件を表す副詞節では未来のことでも現在形を使う。
+He said that he (　　　) the movie before./had seen/sees/has seen/will see/過去の発言より前に映画を見ていたため過去完了形を使う。
+You (　　　) smoke here. It is prohibited./must not/don't have to/should/may/must notは「〜してはいけない」という禁止を表す。
+You (　　　) bring your own lunch. The school provides meals./don't have to/mustn't/shouldn't have/cannot/don't have toは「〜する必要はない」という不必要を表す。
+He (　　　) be at home now. The lights are on./must/should have/cannot/would/状況からの強い推量を表すmustで「〜に違いない」という意味。
+You should (　　　) earlier if you want to catch the first train./leave/to leave/leaving/left/助動詞shouldの後ろには動詞の原形が続く。
+She (　　　) have forgotten about our meeting. She hasn't arrived yet./must/should/can/ought/must have＋過去分詞で過去の出来事に対する強い推量を表す。
+If I were you, I (　　　) accept the offer./would/will/had/can/If I were youは仮定法過去の定型表現で、主節にはwould＋動詞の原形を使う。
+If it (　　　) for your help, I could not have finished the work./had not been/were not/is not/has not been/過去の事実に反する仮定。if it had not been forで「〜がなかったら」。
+I wish I (　　　) more confident when speaking English./were/am/have been/will be/現在の事実と異なる願望を表すI wish＋仮定法過去を使う。
+Without your advice, I (　　　) the wrong decision./would have made/make/made/will make/Withoutはif節の代わりに使われることがあり、過去の仮定なのでwould have＋過去分詞を使う。
+It is time you (　　　) to bed./went/go/have gone/will go/It is time＋主語＋過去形で「もう〜してもよい時間だ」という意味。
+He decided (　　　) abroad after graduating from university./to study/study/studying/studied/decideは目的語にto不定詞を取る動詞。
+I stopped (　　　) some water on my way home./to buy/buy/buying/bought/stop to doは「〜するために立ち止まる」という意味。
+I stopped (　　　) coffee because it made me nervous./drinking/drink/to drink/drank/stop doingは「〜することをやめる」という意味。
+This question is difficult for me (　　　)./to answer/answer/answering/answered/形容詞＋for＋人＋to不定詞で「人にとって〜するのが…だ」という意味。
+He was kind enough (　　　) me with my homework./to help/help/helping/helped/形容詞＋enough＋to不定詞で「〜するほど十分に…だ」という意味。
+She avoided (　　　) about her past./talking/talk/to talk/talked/avoidは目的語に動名詞を取る動詞。
+I am used to (　　　) up early every morning./getting/get/got/have got/be used to doingは「〜することに慣れている」という意味。
+He used to (　　　) soccer when he was a child./play/plays/playing/played/used to doは「以前はよく〜した」という過去の習慣を表す。
+There is no point in (　　　) with him about this issue./arguing/argue/to argue/argued/There is no point in doingで「〜しても意味がない」という意味。
+I remember (　　　) this song when I was young./hearing/hear/to hear/heard/remember doingは「〜したことを覚えている」という意味。
+The man (　　　) near the entrance is my uncle./standing/stood/stands/is standing/現在分詞standingがmanを修飾し「入口の近くに立っている男性」となる。
+The window (　　　) by the children has not been repaired yet./broken/breaking/broke/was broken/過去分詞brokenがwindowを修飾し、受動の意味を表す。
+(　　　) the instructions carefully, he started the experiment./Having read/Reading/Read/To reading/主節より前に完了した動作を表す完了形の分詞構文。
+The movie was so (　　　) that I watched it twice./interesting/interested/interest/interestingly/物事が人に興味を与える場合はinterestingを使う。
+I was deeply (　　　) by his speech./amazed/amazing/amaze/amazes/人が感情を抱く場合は過去分詞の形容詞amazedを使う。
+This is the student (　　　) won the speech contest./who/whom/whose/which/先行詞が人で関係詞が主格の働きをするためwhoを使う。
+The woman (　　　) I spoke yesterday was very kind./to whom/which/whose/where/speak to 人の関係を表すため前置詞to＋whomを使う。
+I visited the museum (　　　) my grandfather used to work./where/which/who/what/場所を表す先行詞museumに対して関係副詞whereを使う。
+Anyone (　　　) wants to join the club is welcome./who/which/whose/whom/先行詞がAnyoneなので関係代名詞whoを使う。
+This is (　　　) I wanted to tell you./what/that/which/where/whatは先行詞を含む関係代名詞で「私が伝えたかったこと」という意味。
+I will never forget the day (　　　) we first met./when/which/why/what/dayが時を表すため関係副詞whenを使う。
+He is one of the most talented musicians (　　　) I have ever met./whom/who/which/whose/先行詞が人で関係詞がmetの目的語になるためwhomを使う。
+The population of this city is larger than (　　　) of that city./that/one/it/those/前に出た単数名詞populationの繰り返しを避けるためthatを使う。
+She is not as tall (　　　) her older sister./as/than/so/from/not as＋原級＋asで「〜ほど…ではない」という意味。
+The weather today is far (　　　) than yesterday./better/good/best/well/goodの比較級はbetter。farは比較級を強調する。
+He is the (　　　) of the two brothers./taller/tall/tallest/most tall/2人を比較するときはthe＋比較級を使う。
+Nothing is (　　　) important than health./more/much/most/as/Nothing is more ... thanで「〜ほど…なものはない」という意味。
+The sooner we start, (　　　) we will finish./the earlier/early/earlier/the earliest/The＋比較級 ..., the＋比較級 ...の構文を使う。
+This bridge (　　　) in 1990./was built/built/has built/is building/橋は建設される側なので受動態を使い、過去の出来事なのでwas built。
+English (　　　) in many countries around the world./is spoken/speaks/spoke/has speaking/英語は話される側なので受動態を使う。
+The problem must (　　　) immediately./be solved/solve/solving/have solved/助動詞＋受動態は助動詞＋be＋過去分詞の形になる。
+This building is believed (　　　) more than 100 years ago./to have been built/to build/to be building/to have building/過去に建てられたという意味なので完了不定詞の受動態を使う。
+He was made (　　　) the room again./to clean/clean/cleaning/cleaned/makeの受動態ではto不定詞を使いbe made to doとなる。
+My parents let me (　　　) the car./drive/to drive/driving/driven/使役動詞let＋目的語＋動詞の原形を使う。
+She had her hair (　　　) yesterday./cut/cutting/to cut/cuts/have＋目的語＋過去分詞で「〜をしてもらう」という意味。
+I found it difficult (　　　) the question./to answer/answer/answering/answered/find it＋形容詞＋to不定詞で形式目的語の構文を作る。
+The teacher suggested that we (　　　) harder./study/studied/studies/studying/suggest that＋主語＋動詞の原形で提案を表す。
+I would rather you (　　　) here tomorrow./came/come/will come/coming/would rather＋主語＋過去形で「むしろ〜してほしい」という願望を表す。
+Not only (　　　) the exam, but he also got the highest score./did he pass/he passed/he did pass/passed he/Not onlyが文頭に来ると倒置が起こり、助動詞didを主語の前に置く。
+Little (　　　) that he would become a famous scientist./did he know/he knew/he did know/knew he/Littleが文頭に来る否定語の倒置でdid＋主語＋動詞の原形となる。
+So tired (　　　) that he fell asleep immediately./was he/he was/did he/he did/So＋形容詞が文頭に来る倒置表現でbe動詞を主語の前に置く。
+I have never seen such a beautiful painting (　　　)./before/ago/yet/still/現在完了形とともにbeforeを使い「これまでに」という経験を表す。
+He is responsible (　　　) managing the project./for/to/of/with/be responsible forで「〜に責任がある」という意味。
+She insisted (　　　) paying for dinner./on/at/to/with/insist on doingで「〜することを主張する」という意味。
+I am looking forward to (　　　) from you soon./hearing/hear/heard/have heard/look forward toのtoは前置詞なので後ろには動名詞が続く。
+By the time we arrived at the station, the train ( ) already left./had/had not/has/was/過去のある時点より前に起きたことなので過去完了形。
+I have never heard such an interesting story ( )./before/ago/once/yet/beforeは「これまでに」という意味で現在完了とよく使われる。
+She looks as if she ( ) a famous actress./were/is/has been/will be/as ifの後で事実と異なる状況を表す場合は仮定法過去を使う。
+It is important that every student ( ) the instructions carefully./read/reads/reading/has read/重要・必要などを表す形容詞の後のthat節では仮定法現在を使う。
+I would rather you ( ) me before making such a decision./consulted/consult/will consult/have consulted/would rather＋主語＋過去形で「〜してほしい」という現在・未来の願望を表す。
+The book ( ) on the desk belongs to my sister./lying/lain/lay/lies/「机の上に置かれている本」という意味で、現在分詞lyingがbookを修飾する。
+The man ( ) car was stolen called the police./whose/who/whom/which/所有格の関係代名詞whoseを使う。
+This is the village ( ) I spent my childhood./where/which/what/who/場所を表す先行詞villageを受け、後ろに完全な文が続くためwhere。
+There is no one ( ) does not make mistakes./who/whom/which/whose/人を先行詞とする主格の関係代名詞who。
+I don't know ( ) he will accept the offer or not./whether/that/what/which/whether A or notで「Aかどうか」という意味。
+Not until I got home ( ) that I had lost my wallet./did I realize/I realized/I had realized/had I realize/Not untilが文頭に来ると主節は倒置し、did＋主語＋動詞の原形となる。
+Rarely ( ) such a beautiful sunset./have I seen/I have seen/I saw/did I saw/Rarelyが文頭に来ると倒置が起こり、助動詞が主語の前に置かれる。
+The more carefully you listen, ( ) you will understand./the better/better/best/the best/The＋比較級, the＋比較級で「〜すればするほど…」。
+This problem is much ( ) than I expected./more difficult/difficult/most difficult/the more difficult/比較級を強めるmuchを使い、more difficultとする。
+He is by far ( ) player on the team./the best/good/better/best/by farは最上級を強調する表現で、最上級には通常theを付ける。
+I found it difficult ( ) what he was saying./to understand/understand/understanding/understood/find it＋形容詞＋to doで「〜することが…だとわかる」。
+My parents made me ( ) my room before going out./clean/to clean/cleaning/cleaned/make＋目的語＋動詞の原形で「人に〜させる」。
+I was made ( ) my room before going out./to clean/clean/cleaning/cleaned/makeの受動態では、後ろの動詞はto不定詞になる。
+She had her hair ( ) yesterday./cut/to cut/cutting/cuts/have＋目的語＋過去分詞で「〜をしてもらう」。
+I regret ( ) you that the meeting has been canceled./to inform/inform/informing/informed/regret to doは「残念ながら〜する」。regret doingは「〜したことを後悔する」。
+He stopped ( ) a phone call on his way home./to make/make/making/made/stop to doは「〜するために立ち止まる」。stop doingは「〜するのをやめる」。
+I remember ( ) him at the party last year./meeting/meet/to meet/met/過去の経験を覚えている場合はremember doingを使う。
+She tried ( ) the heavy box, but it was too difficult./to lift/lift/lifting/lifted/try to doは「〜しようと努力する」。try doingは「試しに〜してみる」。
+He seems ( ) the answer already./to know/know/knowing/knew/seem to doで「〜するように見える」。to不定詞を使う。
+The house is believed ( ) more than 100 years ago./to have been built/build/to build/being built/「100年以上前に建てられたと信じられている」。完了形の受動態to have been builtを使う。
+I wish I ( ) more time to prepare for the examination./had/have/will have/would have/現在の事実と異なる願望を表すwishの後は仮定法過去。
+If I ( ) your advice, I would not have made such a mistake./had followed/followed/follow/would follow/過去の事実と異なる仮定なのでif節は過去完了形。
+If it had not been for your help, I ( ) the project./could not have finished/cannot finish/could not finish/will not finish/If it had not been for〜は「もし〜がなかったら」。主節はcould have＋過去分詞。
+Without his support, I ( ) able to complete the task./would not be/will not be/would not have been/am not/Withoutは仮定法の条件を表し、現在の状況を仮定する場合はwould＋動詞の原形。
+He talks as if he ( ) everything about the subject./knew/knows/has known/will know/as ifの後で現在の事実と異なることを表すため仮定法過去。
+I wish you ( ) making so much noise./would stop/stop/stopped/have stopped/wish＋主語＋wouldで、相手の行動に対する不満や変化への願望を表す。
+It is high time we ( ) home./went/go/will go/have gone/It is high time＋主語＋過去形で「もう〜してよい頃だ」。
+He speaks English as fluently as if he ( ) in America for years./had lived/lived/has lived/would live/過去からの経験を仮定しているため、as ifの後に過去完了形を使う。
+If you ( ) need any help, please let me know./should/would/had/will/shouldを使った条件節は「万一〜なら」という意味で、後ろには動詞の原形が続く。
+( ) I known about the problem, I would have helped you./Had/If/Were/Should/Ifを省略した仮定法過去完了の倒置。Had I knownはIf I had knownと同じ意味。
+The teacher insisted that he ( ) the truth./tell/tells/told/has told/insistの後のthat節で要求・主張を表す場合、動詞は原形になる。
+She suggested ( ) a short break before continuing./taking/take/to take/took/suggestは動名詞を目的語に取ることができる。
+He denied ( ) the window./breaking/break/to break/broken/denyの後には動名詞を使い、「〜したことを否定する」となる。
+I am looking forward to ( ) you again./seeing/see/be seen/have seen/look forward toのtoは前置詞なので、後ろには動名詞が続く。
+She is used to ( ) up early in the morning./getting/get/got/have got/be used to doingで「〜することに慣れている」。
+He used to ( ) soccer every weekend when he was young./play/playing/played/be played/used to doは「以前はよく〜した」という過去の習慣。
+I cannot help ( ) when I watch this comedy./laughing/laugh/to laugh/laughed/cannot help doingで「〜せずにはいられない」。
+There is no point in ( ) about something that has already happened./worrying/worry/to worry/worried/There is no point in doingで「〜しても無意味だ」。
+He had difficulty ( ) the instructions./understanding/understand/to understand/understood/have difficulty doingで「〜するのに苦労する」。
+I am tired of ( ) the same thing every day./doing/do/to do/done/be tired of doingで「〜することに飽きている」。
+The girl ( ) next to my brother is my cousin./sitting/sits/sat/is sitting/現在分詞sittingがgirlを修飾し、「兄の隣に座っている少女」となる。
+The language ( ) in this country is English./spoken/speaking/speaks/is spoken/「この国で話されている言語」なので過去分詞spokenがlanguageを修飾する。
+( ) by the news, she could not say anything./Surprised/Surprising/Surprise/To surprise/驚かされた側なので過去分詞Surprisedを使う。
+( ) the weather was fine, we decided to go hiking./Because/Despite/Although/In spite of/後ろに完全な文が続き、理由を表すためBecause。
+( ) his illness, he continued working./Despite/Although/Because/Since/Despiteは前置詞なので、後ろに名詞句his illnessが続く。
+The book was so interesting that I could not put it ( )./down/on/off/out/put downは「本などを置く」という意味。ここでは読み続けたくなるほど面白かったという文脈。
+The meeting was ( ) because of the heavy snow./called off/called on/called up/called for/call offは「予定などを中止する」という意味。
+I ran ( ) an old friend while shopping yesterday./into/out of/away from/over/run intoは「偶然出会う」という意味。
+You should take ( ) the information before making a decision./into account/account for/care of/advantage of/take〜into accountで「〜を考慮に入れる」。
+His explanation is quite different ( ) mine./from/than/to be/with/be different fromで「〜と異なる」。
+She is responsible ( ) organizing the event./for/to/of/with/be responsible forで「〜に責任がある」。
+This medicine is effective ( ) treating the disease./in/on/at/for/be effective in doingで「〜するのに効果的である」。
+He is capable ( ) solving the problem by himself./of/to/for/with/be capable of doingで「〜する能力がある」。
+I am not familiar ( ) this particular expression./with/to/for/about/be familiar withで「〜をよく知っている」。
+The success of the project depends ( ) how well we cooperate./on/at/in/for/depend onで「〜に依存する」。ここではhow節を目的語に取る。
+The number of students in this school ( ) increasing every year./is/are/have/were/The number of〜は「〜の数」で単数扱い。
+A number of students ( ) absent today./are/is/was/has/A number of〜は「多くの〜」で複数扱い。
+Neither my brother nor my parents ( ) at home now./are/is/was/has/neither A nor Bでは、動詞は通常Bに近い主語に一致する。
+Each of the students ( ) given a different assignment./was/were/have been/are/Each of〜は単数扱いなのでwasを使う。
+Not only the students but also the teacher ( ) surprised./was/were/are/have/not only A but also Bでは、動詞はBに一致する。teacherは単数。
+Either of these answers ( ) acceptable./is/are/were/have/Either of〜は「どちらか一方」で単数扱い。
+Ten years ( ) a long time to wait for an answer./is/are/have/were/期間や金額などをひとまとまりとして考える場合、単数扱いになる。
+The police ( ) investigating the accident./are/is/was/has/policeは複数扱いの名詞なのでareを使う。
+Mathematics ( ) my favorite subject./is/are/have/were/学問名のMathematicsは単数扱い。
+The news ( ) quite surprising to everyone./was/were/are/have/newsは形が複数に見えても単数扱い。
+The teacher, along with the students, ( ) going to the museum./is/are/were/have/主語はthe teacher。along with以下は主語の数に影響しない。
+More than one student ( ) made the same mistake./has/have/are/were/More than one＋単数名詞は単数扱いになる。
+Every boy and every girl ( ) required to attend the meeting./is/are/were/have/every A and every Bは単数扱い。
+The quality of these products ( ) improved considerably./has/have/are/were/主語の中心はqualityで単数なのでhasを使う。
+Neither of the two plans ( ) suitable for our purpose./is/are/were/have/Neither of〜は基本的に単数扱い。
+I have two brothers, both of ( ) live abroad./whom/who/which/whose/both of whomで「その2人とも」という意味。人を表す目的格whomを使う。
+He has three daughters, one of ( ) is a doctor./whom/who/which/whose/one of whomで「そのうちの1人」。前置詞ofの後なのでwhom。
+This is the reason ( ) I decided to leave the company./why/which/where/what/先行詞reasonを受け、理由を表す関係副詞whyを使う。
+I will never forget the day ( ) we first met./when/which/what/who/先行詞dayを受け、時を表す関係副詞whenを使う。
+This is the way ( ) he solved the difficult problem./in which/how/what/where/the wayの後ではhowを使わない。この文ではin whichが使える。
+What surprised me most was ( ) he knew my name./that/what/which/whether/What surprised me mostが主語で、後ろのthat節が補語になる。
+I don't understand ( ) you mean by that expression./what/that/which/whether/what you meanで「あなたが言いたいこと」という意味の名詞節を作る。
+The fact ( ) he passed the examination surprised everyone./that/what/which/whether/同格のthatで、factの具体的な内容を説明する。
+It was not until yesterday ( ) I heard the news./that/when/which/what/It is not until〜that...の強調構文で「〜になって初めて…」。
+It was John ( ) broke the window./who/whom/which/whose/強調構文It was John that/who...で、強調されるJohnは人なのでwhoが使える。
+All ( ) you have to do is follow the instructions./that/what/which/whom/先行詞allを修飾する関係代名詞that。all that〜で「〜するすべてのこと」。
+The problem is too complicated for me ( ) alone./to solve/solve/solving/solved/too＋形容詞＋for＋人＋to doで「人が〜するには…すぎる」。
+This book is easy ( ) for beginners./to understand/understand/understanding/understood/形容詞easyはto不定詞とともに使い、「理解するのが簡単だ」と表す。
+He was the first person ( ) the accident./to report/report/reporting/reported/the first＋名詞＋to doで「最初に〜する人」。
+She has a lot of work ( ) before tomorrow./to do/do/doing/done/名詞workをto不定詞が修飾し、「明日までにするべき仕事」となる。
+The question is whether we can finish the work ( ) the deadline./within/between/among/during/withinは「期限・期間内に」という意味。
+You must finish the report ( ) Friday at the latest./by/until/during/while/byは「遅くとも〜までに」。期限を表す。
+I have been studying English ( ) I entered high school./since/for/during/while/sinceは過去のある時点を表し、現在完了とよく使われる。
+We waited for him ( ) two hours, but he never came./for/since/during/while/forは「〜の間」という期間を表す。
+He is old enough ( ) a car./to drive/drive/driving/drove/形容詞＋enough＋to doで「〜するのに十分…だ」。
+She was kind enough ( ) me with my homework./to help/help/helping/that help/形容詞＋enough＋to不定詞で「〜するほど十分に…だ」。
+The problem was so difficult that nobody could solve it./so/such/too/enough/so＋形容詞＋that節で「とても…なので〜」。
+He is not so much a teacher ( ) a researcher./as/than/but/and/not so much A as Bで「AというよりむしろB」。
+I would appreciate it if you ( ) me with this task./helped/help/will help/have helped/would appreciate it if〜の形では、丁寧な依頼を表すためif節に過去形を使う。
+No sooner had I entered the room ( ) the phone rang./than/when/then/while/No sooner had＋主語＋過去分詞＋than...で「〜するとすぐに…」。倒置が起こる。
+`;
+const KEY="grammar_stats_v1",XKEY="grammar_extra_v1",CKEY="coins_v1";
+// 日ごとの記録(全クイズの合計)
+// ===== ミッション用の記録: 1回答ごとに、日付・教科ごとの回答数と正解数を残す =====
+// コインを一度だけ0に戻す(戻したあとは印が付き、二度とは戻りません)
+try{if(!localStorage.getItem("coins_reset_v2")){localStorage.setItem("coins_v1","0");localStorage.setItem("coins_reset_v2","1")}}catch(e){}
+function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l));try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}}catch(e){}}
+function missionLog(id,ok){
+  try{
+    const p=n=>String(n).padStart(2,"0"),dk=d=>d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+    const L=JSON.parse(localStorage.getItem("mission_log_v1"))||{},t=dk(new Date(Date.now()+10800000));
+    const r=L[t]||(L[t]={a:0,o:0,q:{}}),q=r.q[id]||(r.q[id]={a:0,o:0});
+    r.a++;q.a++;if(ok){r.o++;q.o++}
+    const old=new Date(Date.now()+10800000);old.setDate(old.getDate()-21);const lim=dk(old);
+    Object.keys(L).forEach(k=>{if(k<lim)delete L[k]});
+    localStorage.setItem("mission_log_v1",JSON.stringify(L));
+    // 学習の分析用: 日ごと・クイズごとの回答数(a)と正解数(o)を120日分残す
+    const S=JSON.parse(localStorage.getItem("study_log_v1"))||{},sd=S[t]||(S[t]={}),sr=sd[id]||(sd[id]={a:0,o:0});
+    sr.a++;if(ok)sr.o++;
+    const so=new Date(Date.now()+10800000);so.setDate(so.getDate()-120);const sl=dk(so);
+    Object.keys(S).forEach(k=>{if(k<sl)delete S[k]});
+    localStorage.setItem("study_log_v1",JSON.stringify(S));
+  }catch(e){}
+}
+function addDaily(ok){
+  const d=new Date(Date.now()+10800000),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const m=rd("daily_v1",{});
+  const r=m[k]||(m[k]={ans:0,ok:0});
+  r.ans++;if(ok)r.ok++;
+  wr("daily_v1",m);
+  missionLog(KEY,ok);
+}
+const WORDS=[];
+// 1行を {e:問題, c:[選択肢1(正解),2,3,4], y:解説} に直す。形式が違う行は数えて無視する
+let skipped=0;
+function parse(text){
+  let n=0;skipped=0;
+  String(text||"").split("\n").forEach(l=>{
+    l=l.trim();if(!l||l.startsWith("//"))return;
+    const sep=l.includes("\t")?"\t":/[|｜]/.test(l)?/[|｜]/:"/";
+    const f=l.split(sep).map(s=>s.trim());
+    if(f.length<5||f.slice(0,5).some(s=>!s)){skipped++;return}
+    const e=f[0],c=f.slice(1,5),y=f.slice(5).join(typeof sep==="string"?sep:"|").trim();
+    if(new Set(c).size<4){skipped++;return}                   // 同じ選択肢が混ざっている
+    if(WORDS.some(w=>w.e===e))return;                        // 同じ問題はまとめる
+    WORDS.push({e,c,y:y||"この問題の解説はまだ登録されていません。"});n++;
+  });
+  return n;
+}
+parse(RAW);
+function rd(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let extra=rd(XKEY,"");if(typeof extra==="string"&&extra)parse(extra);
+let stats=rd(KEY,{ans:0,ok:0,rounds:0,w:{}});
+
+// コインの保存(0より下にはならない)
+function getCoins(){try{return Math.min(9999999,Math.max(0,parseInt(localStorage.getItem(CKEY))||0))}catch(e){return 0}}
+function setCoins(v){try{localStorage.setItem(CKEY,String(Math.min(9999999,v)))}catch(e){}}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(id){["setup","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id))}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let qs=[],idx=0,right=0,wrong=[],locked=false;
+
+function renderStats(){
+  $("stRate").textContent=stats.ans?Math.round(stats.ok/stats.ans*100)+"%":"-";
+  $("stAns").textContent=stats.ans;$("stRound").textContent=stats.rounds;
+  $("count").textContent=WORDS.length?"登録問題数: "+WORDS.length+"問":"問題がまだ登録されていません。下の「問題を追加」から貼り付けてください。";
+  $("start").disabled=!WORDS.length;
+  const weak=Object.entries(stats.w).filter(([k,v])=>v.n>0).map(([k,v])=>({k,n:v.n,r:v.n/(v.c+v.n)})).sort((a,b)=>b.r-a.r||b.n-a.n).slice(0,5);
+  $("weak").innerHTML=weak.length?"<b>苦手な問題</b><ul>"+weak.map(x=>"<li>"+esc(x.k.length>40?x.k.slice(0,40)+"…":x.k)+"(間違い"+x.n+"回)</li>").join("")+"</ul>":"";
+}
+renderStats();
+
+// 間違えた問題ほど出やすい、重みつきのランダム選び(重み1〜3倍)
+function pickWords(n){
+  return WORDS.map(w=>{
+    const r=stats.w[w.e]||{c:0,n:0};
+    const s=Math.max(0,r.n-0.5*r.c);
+    const wt=1+Math.min(s,4)*0.5;
+    return {w,k:Math.pow(Math.random(),1/wt)};
+  }).sort((a,b)=>b.k-a.k).slice(0,n).map(x=>x.w);
+}
+
+function start(list){
+  if(!WORDS.length)return;
+  qs=list?shuffle(list.slice()):shuffle(pickWords(Math.min(+$("num").value,WORDS.length)));
+  idx=0;right=0;wrong=[];show("quiz");ask();
+}
+function ask(){
+  locked=false;$("next").classList.add("hide");$("ety").classList.add("hide");
+  const w=qs[idx];
+  $("prog").textContent=(idx+1)+" / "+qs.length;$("score").textContent="正解 "+right;
+  $("barf").style.width=(idx/qs.length*100)+"%";
+  $("qtext").textContent=w.e;
+  const ch=shuffle(w.c.map((t,i)=>({t,ok:i===0})));
+  const box=$("opts");box.innerHTML="";
+  ch.forEach(c=>{const b=document.createElement("button");b.className="opt";b.textContent=c.t;b.onclick=()=>pick(b,c.ok,w);box.appendChild(b)});
+}
+function effect(ok){
+  const fx=$("fx");fx.innerHTML="";const m=document.createElement("div");m.className="mark "+(ok?"o":"x");fx.appendChild(m);
+  setTimeout(()=>{if(fx.contains(m))fx.removeChild(m)},450);
+}
+function pick(btn,ok,w){
+  if(locked)return;locked=true;
+  [...$("opts").children].forEach(b=>{if(b.textContent===w.c[0])b.classList.add("ok")});
+  const rec=stats.w[w.e]||(stats.w[w.e]={c:0,n:0});
+  stats.ans++;effect(ok);addDaily(ok);
+  if(ok){right++;stats.ok++;rec.c++;$("score").textContent="正解 "+right}
+  else{rec.n++;wrong.push(w);btn.classList.add("ng")}
+  wr(KEY,stats);
+  // 解説は、正解でも不正解でも出す
+  const e=$("ety");e.className="ety"+(ok?" good":"");
+  e.innerHTML="<b>"+(ok?"正解!":"正解は「"+esc(w.c[0])+"」")+"</b>"+esc(w.y);
+  $("next").textContent=idx===qs.length-1?"結果を見る":"次へ";$("next").classList.remove("hide");$("next").focus();
+}
+function advance(){idx++;idx<qs.length?ask():finish()}
+$("next").onclick=advance;
+
+// コインが飛び散る演出
+function burst(n){
+  for(let i=0;i<n;i++){
+    const c=document.createElement("span");c.className="coin cfly";
+    c.style.setProperty("--dx",(Math.random()*120-60)+"px");
+    c.style.setProperty("--dn",(40+Math.random()*60)+"px");
+    c.style.animationDelay=(Math.random()*.2)+"s";
+    document.body.appendChild(c);setTimeout(()=>c.remove(),1300);
+  }
+}
+
+// 結果画面のコイン表示(数字が増えていく)
+function showCoins(gain,real,total){
+  const num=$("coinNum");
+  $("coinline").className="coinline "+(gain>=0?"gain":"loss");
+  $("cdetail").textContent="正解 "+right+"問×5 − ミス "+wrong.length+"問×3 / 所持コイン "+total+(real!==gain?(gain>0?"(上限は9999999です)":"(0より下にはなりません)"):"");
+  const t0=performance.now();
+  (function step(t){const k=Math.min(1,(t-t0)/600),v=Math.round(gain*k);num.textContent=(v>0?"+":"")+v;if(k<1)requestAnimationFrame(step)})(t0);
+  if(gain>0)burst(Math.min(8,3+Math.floor(gain/20)));
+}
+
+function finish(){
+  stats.rounds++;wr(KEY,stats);renderStats();
+  show("result");$("barf").style.width="100%";
+  const p=Math.round(right/qs.length*100);
+  $("final").textContent=right+" / "+qs.length+"("+p+"%)";
+  $("msg").textContent=p>=90?"すばらしい!":p>=70?"いい調子です。":"間違えた問題を、解説と一緒に復習しましょう。";
+  $("wrongBox").innerHTML=wrong.length?"<ul>"+wrong.map(w=>"<li><b>"+esc(w.e)+"</b><br>正解: "+esc(w.c[0])+"<br><span class='sub'>"+esc(w.y)+"</span></li>").join("")+"</ul>":"";
+  $("retry").classList.toggle("hide",!wrong.length);
+  // コイン: 正解1問+5、ミス1問−3
+  const gain=right*5-wrong.length*3,before=getCoins(),after=Math.min(9999999,Math.max(0,before+gain));
+  setCoins(after);coinLog(after-before);showCoins(gain,after-before,after);
+}
+$("start").onclick=()=>start();
+$("again").onclick=()=>{show("setup");renderStats()};
+$("retry").onclick=()=>start(wrong.slice());
+// ===== 苦手だけ出題 =====
+// 一度でも間違えた問題のうち、まだ「卒業」していないものだけを出します。
+// 卒業 = 正解の回数が、間違えた回数の2倍以上になったとき(間違いが多い問題ほど先に出ます)。
+function weakList(){return WORDS.filter(w=>{const r=stats.w[w.e];return r&&r.n>0&&r.c<r.n*2}).sort((a,b)=>{const x=stats.w[a.e],y=stats.w[b.e];return (y.n*2-y.c)-(x.n*2-x.c)})}
+function updReview(){
+  const n=weakList().length,b=$("reviewBtn");
+  try{const m=JSON.parse(localStorage.getItem("weak_count_v1"))||{};m[decodeURIComponent(location.pathname.split("/").pop())]=n;localStorage.setItem("weak_count_v1",JSON.stringify(m))}catch(e){}
+  if(!b)return;b.disabled=!n;b.textContent=n?"苦手だけ出題("+n+"問)":"苦手だけ出題(まだありません)";
+}
+function startReview(){const l=weakList();if(!l.length)return;start(l.slice(0,Math.min(+$("num").value||l.length,l.length)))}
+$("reviewBtn").onclick=startReview;
+const _showOrig=show;show=function(id){_showOrig(id);if(id==="setup")updReview()};
+updReview();
+if(/[?&]review=1(&|$)/.test(location.search))startReview();   // 「苦手クイズ」ページから開いたときは、すぐ始める
+$("addBtn").onclick=()=>$("adder").classList.remove("hide");
+$("closeAdd").onclick=()=>$("adder").classList.add("hide");
+$("doAdd").onclick=()=>{const t=$("bulk").value;const n=parse(t);if(n){extra=(typeof extra==="string"?extra:"")+"\n"+t;wr(XKEY,extra)}$("bulk").value="";renderStats();updReview();alert(n+"問を追加しました"+(skipped?"("+skipped+"行は形式が違うため、追加しませんでした)":""))};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../../fbsync.js"></script>
+<script src="../../account.js"></script>
+</body>
+</html>

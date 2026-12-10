@@ -136,7 +136,12 @@ function render(){
 }
 function load(){
   const st=$("status");st.hidden=false;st.className="msg";st.textContent="読み込み中…";
-  FB.sync().then(()=>FB.fetchAll()).then(r=>{rows=r;loaded=true;render();try{FB.collectAwards()}catch(e){}}).catch(e=>{
+  // 自分の記録の送信(ログインが必要)に失敗しても、ランキングの一覧は読めるようにします
+  let syncErr=null;
+  FB.sync().catch(e=>{syncErr=e}).then(()=>FB.fetchAll()).then(r=>{rows=r;loaded=true;render();try{FB.collectAwards()}catch(e){}
+    if(syncErr){const st=$("status");st.hidden=false;st.className="msg err";
+      st.textContent="ランキングは表示できますが、あなたの記録を送れませんでした。"+(syncErr.code==="auth/configuration-not-found"||syncErr.code==="auth/operation-not-allowed"?"Firebase の Authentication(匿名ログイン)がまだ有効になっていません。":(syncErr.code==="permission-denied"?"Firestore のルールで拒否されました。":(syncErr.message||"")))}
+  }).catch(e=>{
     st.hidden=false;st.className="msg err";
     st.textContent="読み込めませんでした。"+(e&&e.code==="permission-denied"?"Firestore のルールで拒否されています(テストモードの期限切れ、またはルール設定を確認してください)。":(e&&e.message)||"");
   });

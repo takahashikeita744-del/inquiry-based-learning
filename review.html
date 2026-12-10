@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苦手クイズ</title>
+<style>
+:root{--blue:#2d8cf0;--blue-dk:#1b5fc0;--navy:#17365f;--sky:#e3f3ff;--mute:#35557a;--ng:#e5483d}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:var(--navy);min-height:100vh;line-height:1.6;background:linear-gradient(180deg,#bfe5ff,#eaf6ff 40%,#fff) fixed}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 48px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.back{display:inline-block;padding:7px 14px;background:var(--navy);color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px}
+h1{font-size:22px;letter-spacing:.06em}
+.lead{padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(30,90,160,.15);margin-bottom:14px;font-size:14px}
+.lead b{color:var(--ng);font-size:20px}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(30,90,160,.15)}
+.card h2{font-size:16px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #e3eef8}
+.row:first-of-type{border-top:0}
+.nm{font-weight:700}
+.nm small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.cnt{font-weight:800;color:var(--ng)}
+.cnt.zero{color:#7a8da3;font-weight:400}
+.btns{display:flex;gap:6px}
+.btns a,.btns span{display:inline-block;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:#fff;background:var(--blue)}
+.btns a.inp{background:#fff;color:var(--blue-dk)}
+.btns span{background:#e6eef7;border-color:#e6eef7;color:#8a9bb0;font-weight:400}
+.note{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="index.html">← ホーム</a><a class="back" href="other.html" style="background:var(--blue)">クイズ一覧</a><h1>苦手クイズ</h1></div>
+  <div class="lead" id="lead"></div>
+  <div id="list"></div>
+  <p class="note">これまでに間違えた問題だけを出題します。正解した回数が、間違えた回数の2倍以上になると「卒業」して、出なくなります。
+    数は、そのクイズのページを一度開くと正確になります(「?」は、まだ数えていないものです)。</p>
+</div>
+<script>
+const DIR="quiz_page_file/";
+const GROUPS=[{"name": "英語", "items": [{"icon": "英", "name": "単語（初級）", "sel": "English_file/English(1).html", "inp": "English_file/English(1)_Input.html", "key": "eitango_stats_v2"}, {"icon": "英", "name": "単語（中級）", "sel": "English_file/English(2).html", "inp": "English_file/English(2)_Input.html", "key": "eitango2_stats_v1"}, {"icon": "英", "name": "単語（上級）", "sel": "English_file/English(3).html", "inp": "English_file/English(3)_Input.html", "key": "eitango3_stats_v1"}, {"icon": "熟", "name": "英熟語", "sel": "English_file/English_Jukugo.html", "inp": "English_file/English_Jukugo_Input.html", "key": "eijukugo_stats_v1"}]}, {"name": "国語", "items": [{"icon": "古", "name": "古文単語", "sel": "Japanese_file/Kobun.html", "inp": "Japanese_file/Kobun_Input.html", "key": "kobun_stats_v1"}, {"icon": "文", "name": "文学史", "sel": "Japanese_file/Bungakusi.html", "inp": "Japanese_file/Bungakusi_Input.html", "key": "bungaku_stats_v1"}, {"icon": "評", "name": "評論用語", "sel": "Japanese_file/Hyouron_Sel.html", "inp": "Japanese_file/Hyouron.html", "key": "hyoron_stats_v1"}, {"icon": "漢", "name": "漢文単語", "sel": "Japanese_file/Kanbun.html", "inp": "Japanese_file/Kanbun_Input.html", "key": "kanyouku_stats_v1"}]}, {"name": "化学", "items": [{"icon": "無", "name": "化学(無機化学)", "sel": "science_file/Kagaku_Muki_Sel.html", "inp": "science_file/Kagaku_Muki.html", "key": "kagaku_muki_stats_v1"}, {"icon": "有", "name": "化学(有機化学)", "sel": "science_file/Kagaku_Yuki_Sel.html", "inp": "science_file/Kagaku_Yuki.html", "key": "kagaku_yuki_stats_v1"}, {"icon": "化", "name": "化学(理論化学)", "sel": "science_file/Kagaku_Kiso_Sel.html", "inp": "science_file/Kagaku_Kiso.html", "key": ""}]}, {"name": "生物", "items": [{"icon": "生", "name": "生物(生物進化)", "sel": "Seibutu_file/Seibutu(1).html", "inp": "Seibutu_file/Seibutu(1)_Sel.html", "key": ""}, {"icon": "生", "name": "生物(生命現状と物質)", "sel": "Seibutu_file/Seibutu(2).html", "inp": "Seibutu_file/Seibutu(2)_Sel.html", "key": ""}, {"icon": "生", "name": "生物(遺伝情報)", "sel": "Seibutu_file/Seibutu(3).html", "inp": "Seibutu_file/Seibutu(3)_Sel.html", "key": ""}, {"icon": "生", "name": "生物(環境応答)", "sel": "Seibutu_file/Seibutu(4).html", "inp": "Seibutu_file/Seibutu(4)_Sel.html", "key": ""}, {"icon": "生", "name": "生物(生態と環境)", "sel": "Seibutu_file/Seibutu(5).html", "inp": "Seibutu_file/Seibutu(5)_Sel.html", "key": ""}]}, {"name": "文法", "items": [{"icon": "文", "name": "文法(4択)", "sel": "Grammar_file/Grammar.html", "inp": "Grammar_file/Grammar.html", "key": "grammar_stats_v1"}]}, {"name": "日本史", "items": [{"icon": "日", "name": "古代", "sel": "history_file/Nihonshi_Kodai_Sel.html", "inp": "history_file/Nihonshi_Kodai.html", "key": ""}, {"icon": "日", "name": "中世", "sel": "history_file/Nihonshi_Tyuusei_Sel.html", "inp": "history_file/Nihonshi_Tyuusei.html", "key": ""}, {"icon": "日", "name": "近世", "sel": "history_file/Nihonshi_Kinsei_Sel.html", "inp": "history_file/Nihonshi_Kinsei.html", "key": ""}, {"icon": "日", "name": "近代", "sel": "history_file/Nihonshi_Kindai_Sel.html", "inp": "history_file/Nihonshi_Kindai.html", "key": ""}, {"icon": "日", "name": "現代", "sel": "history_file/Nihonshi_Gendai_Sel.html", "inp": "history_file/Nihonshi_Gendai.html", "key": ""}]}];
+const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const counted=rd("weak_count_v1",{});
+const base=f=>f.split("/").pop();
+// 保存キーがほかのクイズと共有されていないものは、成績から直接数える
+function fromStats(key){const s=rd(key,null);if(!s||!s.w)return 0;return Object.keys(s.w).filter(k=>{const r=s.w[k];return r&&r.n>0&&r.c<r.n*2}).length}
+function countOf(it){
+  const a=counted[base(it.sel)],b=counted[base(it.inp)];
+  if(a!=null)return a;if(b!=null)return b;
+  return it.key?fromStats(it.key):null;
+}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let total=0;const list=document.getElementById("list");
+GROUPS.forEach(g=>{
+  const card=el("section","card");card.appendChild(el("h2","",g.name));
+  g.items.forEach(it=>{
+    const n=countOf(it);if(n)total+=n;
+    const row=el("div","row"),nm=el("div","nm",it.name);
+    const c=el("small","",n==null?"数はまだ分かりません(開くと数えます)":n?"苦手 "+n+" 語":"苦手な単語はありません");
+    if(n)c.className="cnt";nm.appendChild(c);row.appendChild(nm);
+    const bt=el("div","btns");
+    if(n===0){bt.appendChild(el("span","","なし"))}
+    else{
+      const a=el("a","",n==null?"選択式":"選択式で復習");a.href=DIR+it.sel+"?review=1";bt.appendChild(a);
+      if(it.inp!==it.sel){const b=el("a","inp","入力式");b.href=DIR+it.inp+"?review=1";bt.appendChild(b)}
+    }
+    row.appendChild(bt);card.appendChild(row);
+  });
+  list.appendChild(card);
+});
+document.getElementById("lead").innerHTML=total?"いま、復習したい単語は合わせて <b></b> 語あります。":"いまのところ、復習が必要な単語はありません。クイズで間違えると、ここに出てきます。";
+const bb=document.querySelector("#lead b");if(bb)bb.textContent=total;
+</script>
+</body>
+</html>

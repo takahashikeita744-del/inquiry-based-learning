@@ -121,6 +121,7 @@ li{margin:4px 0}.hide{display:none}.sub{color:#35557a;font-size:.85rem}
   <select id="num"><option>10</option><option>20</option><option>50</option><option value="9999">全部</option></select>
   <p class="sub" id="count"></p>
   <button id="start">スタート</button>
+  <button class="ghost" id="reviewBtn" disabled>苦手だけ出題</button>
   <button class="ghost" id="addBtn">用語を追加</button>
 </section>
 
@@ -1009,6 +1010,20 @@ function finish(){
 $("start").onclick=()=>start();
 $("again").onclick=()=>{show("setup");renderStats()};
 $("retry").onclick=()=>start(wrong.slice());
+// ===== 苦手だけ出題 =====
+// 一度でも間違えた単語のうち、まだ「卒業」していないものだけを出します。
+// 卒業 = 正解の回数が、間違えた回数の2倍以上になったとき(間違いが多い単語ほど先に出ます)。
+function weakList(){return WORDS.filter(w=>{const r=stats.w[w.e];return r&&r.n>0&&r.c<r.n*2}).sort((a,b)=>{const x=stats.w[a.e],y=stats.w[b.e];return (y.n*2-y.c)-(x.n*2-x.c)})}
+function updReview(){
+  const n=weakList().length,b=$("reviewBtn");
+  try{const m=JSON.parse(localStorage.getItem("weak_count_v1"))||{};m[decodeURIComponent(location.pathname.split("/").pop())]=n;localStorage.setItem("weak_count_v1",JSON.stringify(m))}catch(e){}
+  if(!b)return;b.disabled=!n;b.textContent=n?"苦手だけ出題("+n+"語)":"苦手だけ出題(まだありません)";
+}
+function startReview(){const l=weakList();if(!l.length)return;start(l.slice(0,Math.min(+$("num").value||l.length,l.length)))}
+$("reviewBtn").onclick=startReview;
+const _showOrig=show;show=function(id){_showOrig(id);if(id==="setup")updReview()};
+updReview();
+if(/[?&]review=1(&|$)/.test(location.search))startReview();   // 「苦手クイズ」ページから開いたときは、すぐ始める
 $("addBtn").onclick=()=>$("adder").classList.remove("hide");
 $("closeAdd").onclick=()=>$("adder").classList.add("hide");
 $("doAdd").onclick=()=>{const t=$("bulk").value;const n=parse(t);if(n){extra=(typeof extra==="string"?extra:"")+"\n"+t;wr(XKEY,extra)}$("bulk").value="";renderStats();alert(n+"語を追加しました")};

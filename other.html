@@ -77,6 +77,7 @@ a.item:focus-visible{outline:3px solid var(--navy);outline-offset:4px;border-rad
     <button type="button" id="mInp" data-mode="inp" aria-pressed="false">入力式<small>用語を入力する</small></button>
   </div>
 
+  <a class="card" href="review.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;border-left:8px solid #e5483d"><div><b>苦手クイズ</b><br><small>間違えた問題だけを出題します</small></div><b style="font-size:1.5rem">›</b></a>
   <section class="card">
     <p class="sub" id="modeNote"></p>
     <div id="subjects"></div>
@@ -111,6 +112,9 @@ const SUBJECTS=[
     {icon:"生",name:"生物(遺伝情報)",img:"Seibutu.png",sel:"Seibutu_file/Seibutu(3).html",inp:"Seibutu_file/Seibutu(3)_Sel.html"},
     {icon:"生",name:"生物(環境応答)",img:"Seibutu.png",sel:"Seibutu_file/Seibutu(4).html",inp:"Seibutu_file/Seibutu(4)_Sel.html"},
     {icon:"生",name:"生物(生態と環境)",img:"Seibutu.png",sel:"Seibutu_file/Seibutu(5).html",inp:"Seibutu_file/Seibutu(5)_Sel.html"}
+  ]},
+  {name:"文法",items:[
+    {icon:"文",name:"文法(4択)",sel:"Grammar_file/Grammar.html",inp:""}
   ]},
   {name:"日本史",items:[
     {icon:"日",name:"古代",sel:"history_file/Nihonshi_Kodai_Sel.html",inp:"history_file/Nihonshi_Kodai.html"},
