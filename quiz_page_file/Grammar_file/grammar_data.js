@@ -746,8 +746,8 @@ It is essential that he ( ) informed of the changes./be/is/was/beingessential th
 The doctor insisted that the patient ( ) in bed for another day./stay/stays/stayed/stayinginsistが要求の意味の場合、that節では動詞の原形を用いる。
 I would rather you ( ) this information with anyone./did not share/do not share/not share/had not sharedwould rather＋主語＋過去形で現在・未来についての希望を表す。
 I'd rather you ( ) me before making such a decision./had consulted/consult/consulted/would consult過去の行為への不満や後悔はwould rather＋主語＋過去完了で表す。
-If he ( ) more careful, he would not have made that mistake./had been/were/has been/would be過去の事実に反する仮定ではIf＋過去完了を用いる。
-If she were more experienced, she ( ) the task more efficiently./would handle/will handle/would have handled/handled現在の事実に反する仮定なのでwould＋動詞の原形を用いる。
+If he ( ) more careful, he would not have made that mistake./had been/were/has been/would be/過去の事実に反する仮定ではIf＋過去完了を用いる。
+If she were more experienced, she ( ) the task more efficiently./would handle/will handle/would have handled/handled/現在の事実に反する仮定なのでwould＋動詞の原形を用いる。
 If I had accepted the offer, I ( ) in New York now./would be/would have been/will be/am過去の条件が現在の結果に影響する混合仮定法である。
 Without the internet, it ( ) much harder to access information today./would be/would have been/will be/isWithoutが現在の仮定条件を表すため、主節はwould＋原形となる。
 But for his support, I ( ) able to complete the project last year./would not have been/would not be/will not be/am not過去の事実に反する仮定なのでwould not have beenを用いる。
