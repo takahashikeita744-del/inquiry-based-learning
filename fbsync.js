@@ -131,7 +131,10 @@
       return ref.set(doc,{merge:true}).catch(function(e){
         // 古い形式の記録が残っていて拒否された場合は、自分の記録を一度消して作り直します(1回だけ)
         if(!e||e.code!=="permission-denied")throw e;
-        return ref.delete().then(function(){return ref.set(doc,{merge:true})});
+        // 作り直しは「初めて作る」扱いなので、ルールの上限(今日・昨日それぞれ5000)に合わせて送ります
+        var d2={},k;for(k in doc)d2[k]=doc[k];d2.log={};
+        for(k in lg){var v=lg[k];d2.log[k]=(typeof v==="number")?Math.min(v,5000):v}
+        return ref.delete().then(function(){return ref.set(d2,{merge:true})});
       });
     }).then(function(){return s});
   }
