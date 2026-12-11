@@ -430,11 +430,360 @@ I am looking (　　　) my keys. Have you seen them?/for/after/at/into/look for
 Please take care (　　　) my dog while I am away./of/for/with/at/take care ofで「〜の世話をする」という意味。
 `,
 2:`
-【サンプル】The man ( ) lives next door is a doctor./who/whom/whose/which/先行詞が人(the man)で、後ろに動詞 lives が続くので、主格の関係代名詞 who を使います。
-【サンプル】I wish I ( ) a bird./were/am/was being/will be/現在の事実と反対の願望は「I wish + 仮定法過去」で表し、be 動詞は主語に関わらず were を使います。
-【サンプル】I am used to ( ) up early./getting/get/got/be getting/「be used to ~ing」は「~することに慣れている」。この to は前置詞なので、後ろは動名詞(~ing)です。
-【サンプル】I remember ( ) her at the party last year./meeting/to meet/meet/met/「remember ~ing」は「~したことを覚えている」(過去のこと)。「remember to ~」は「忘れずに~する」(これからのこと)です。
-【サンプル】Not only you but also he ( ) responsible./is/are/be/being/not only A but also B は B に動詞を合わせます。B が he(三人称単数)なので is になります。
+Not until the train had left ( ) that I had left my bag on it./did I realize/I realized/I had realized/realized I/Not untilは文頭に置くと主節が倒置し、did＋主語＋動詞の原形となる。
+Rarely ( ) such a beautiful sunset./have I seen/I have seen/I saw/had I saw/Rarelyなどの否定的な副詞が文頭に来ると、主節は倒置する。
+Little ( ) how serious the problem was./did he know/he knew/does he knew/he has known/Littleが文頭に置かれると倒置が起こり、did he knowとなる。
+Only after the meeting ( ) the truth./did she understand/she understood/she did understood/understood she/Only＋副詞句が文頭に来ると主節が倒置する。
+Under no circumstances ( ) this door be left unlocked./should/must to/could to/ought/Under no circumstancesは「いかなる状況でも〜ない」という否定表現で、倒置を伴う。
+Not only ( ) the proposal, but he also offered a better alternative./did he reject/he rejected/he did rejected/rejected he/Not onlyが文頭に来ると倒置し、did he rejectとなる。
+So difficult ( ) that few students could solve it./was the question/the question was/did the question be/the question did/So＋形容詞が文頭に来ると、主語と動詞が倒置する。
+Such ( ) that everyone wanted to hear her again./was her speech/her speech was/her speech did/her speech had/補語のsuchが文頭に来ると、be動詞と主語が倒置する。
+Had I known about the traffic, I ( ) earlier./would have left/will leave/would leave/had left/仮定法過去完了のif節ではifを省略してHad＋主語＋過去分詞の倒置形にできる。
+Were it not for your advice, I ( ) the wrong decision./would make/will make/would have made/made/Were it not forはIf it were not forと同じで、現在の事実に反する仮定を表す。
+Should you need any assistance, please ( ) me./contact/contacts/contacting/to contact/Should youはIf you shouldの倒置形で、条件を表す。
+No sooner had he arrived ( ) it began to rain./than/when/that/while/No sooner A than Bで「AするとすぐにB」。No soonerの後は倒置する。
+Hardly had I sat down ( ) the phone rang./when/than/that/while/Hardly A when Bで「AするとすぐにB」。No soonerとは組み合わせが異なる。
+Scarcely had the game started ( ) it began to snow./when/than/that/while/Scarcely A when Bで「AするとすぐにB」を表す。
+Not until he apologized ( ) willing to forgive him./was I/I was/did I be/I did/Not untilが文頭にあるため、主節はwas Iの語順になる。
+It was not until midnight ( ) the work was completed./that/when/which/what/It is not until A that Bで「Aになって初めてBする」。
+It was his determination ( ) enabled him to succeed./that/which/what/who/強調構文It is A that Bでは、強調する語句をthatの前に置く。
+What I need most ( ) a little more time./is/are/be/were/What節全体が主語になる場合、単数扱いする。
+It is essential that every applicant ( ) the form carefully./read/reads/reading/to read/要求・必要を表す形容詞に続くthat節では、動詞の原形を用いることがある。
+The teacher insisted that the report ( ) by Friday./be submitted/is submitted/was submitted/submitted/insistが要求の意味の場合、that節では動詞の原形を用いる。
+He speaks as if he ( ) everything about the subject./knew/knows/has known/will know/as ifの後で現在の事実に反する内容を表す場合、仮定法過去を用いる。
+She looked as though she ( ) the news before./had heard/hears/has heard/would hear/as thoughの後で過去の事実に反する内容を表す場合、仮定法過去完了を用いる。
+I wish I ( ) more attention to the lecture yesterday./had paid/paid/would pay/have paid/yesterdayのような過去の事実に対する後悔はwish＋過去完了で表す。
+If only he ( ) here now to help us./were/is/has been/had been/If only＋仮定法過去は、現在の事実に反する強い願望を表す。
+It is high time we ( ) home./went/go/have gone/will go/It is high time＋主語＋過去形で「もう〜してよいころだ」を表す。
+I would rather you ( ) the matter with anyone./did not discuss/do not discuss/not discuss/had not discussed/would rather＋主語＋過去形で、現在や未来についての希望を表す。
+He would rather have stayed home than ( ) to the party./gone/go/going/to go/would rather A than Bでは、AとBの形をそろえる。ここではhave stayedに対応してhave goneのhaveが省略されている。
+Without your help, I ( ) the project on time./could not have completed/could not complete/cannot complete/will not complete/Withoutは仮定法の条件を表し、過去の事実に反する場合はcould not have＋過去分詞となる。
+But for his quick action, the accident ( ) much worse./might have been/might be/will be/was/But forは「〜がなければ」。過去の仮定にはmight have＋過去分詞を用いる。
+If it ( ) for the rain, we could have played tennis./had not been/were not/has not been/would not be/過去の事実に反する仮定ではIf it had not been forを用いる。
+If he had taken my advice, he ( ) in trouble now./would not be/would not have been/will not be/is not/過去の条件が現在の結果に影響する混合仮定法である。
+If I were you, I ( ) the offer./would accept/will accept/would have accepted/accepted/現在の事実に反する仮定ではIf＋過去形、主節would＋原形を用いる。
+If she ( ) harder, she would have passed the exam./had studied/studied/would study/has studied/過去の事実に反する条件はIf＋過去完了で表す。
+He talks as if he ( ) the owner of the company./were/is/has been/had been/as ifの後で現在の事実に反する内容を表すため、仮定法過去を用いる。
+I suggest that he ( ) a specialist./consult/consults/consulted/consulting/suggestが提案の意味の場合、that節では動詞の原形を用いる。
+The doctor recommended that she ( ) a few days off./take/takes/took/taking/recommendが提案の意味の場合、that節では動詞の原形を用いる。
+It is strange that he ( ) so early./should leave/leaves/left/leaving/感情・判断を表す形容詞に続くthat節ではshould＋動詞の原形が使われることがある。
+I am surprised that he ( ) the offer./should have refused/should refuse/refuses/refusing/過去の行為への驚きを表すため、should have＋過去分詞を用いる。
+The proposal requires that all members ( ) present./be/are/were/being/requireの後のthat節では、要求を表す動詞の原形を用いる。
+He denied ( ) the confidential information./having leaked/to have leaked/to leak/having been leaked/denyの後には動名詞が続く。過去の行為を明確にする場合はhaving＋過去分詞を使う。
+I regret ( ) you that your application has been rejected./to inform/informing/having informed/to have informed/regret to doは「残念ながら〜する」。regret doingは「〜したことを後悔する」。
+She stopped ( ) to the stranger because she was in a hurry./talking/to talk/to talking/talked/stop doingは「〜するのをやめる」、stop to doは「〜するために立ち止まる」。
+Remember ( ) the lights before you leave./to turn off/turning off/to turning off/turned off/remember to doは「忘れずに〜する」。remember doingは「〜したことを覚えている」。
+I clearly remember ( ) him at the conference last year./meeting/to meet/to have met/meet/過去に実際に会った記憶を表すため、remember＋動名詞を用いる。
+He tried ( ) the heavy box, but it was too heavy./to lift/lifting/to lifting/lift/try to doは「〜しようと努力する」。try doingは「試しに〜してみる」。
+Why don't you try ( ) a different approach?/using/to use/use/used/try doingは「試しに〜してみる」という意味である。
+The book is worth ( ) several times./reading/to read/read/to be read/be worth doingで「〜する価値がある」。能動形でも受動の意味を表す。
+This problem is too complicated ( ) without assistance./to solve/solving/to be solved/solve/too〜to doは「〜すぎて…できない」。主語とsolveの目的語が同じなので能動形を用いる。
+The room was spacious enough ( ) all the guests./to accommodate/accommodating/accommodated/accommodate enoughは形容詞の後に置き、enough to doの形で「〜するのに十分な」を表す。
+He is the last person ( ) such a thing./to do/doing/done/to be done/the last person to doで「決して〜しそうにない人」を表す。
+She was the first woman ( ) the award./to receive/receiving/received/to be received/the first＋名詞＋to doで「最初に〜する…」を表す。
+I have no intention of ( ) the invitation./accepting/to accept/accept/accepted前置詞ofの後には動名詞を用いる。
+There is no point in ( ) about what has already happened./worrying/to worry/worried/worry前置詞inの後には動名詞を用い、There is no point in doingで「〜しても無駄だ」。
+He is accustomed to ( ) up early./getting/get/to get/got/be accustomed toのtoは前置詞なので、後ろには動名詞が続く。
+I look forward to ( ) from you soon./hearing/hear/heard/have heard/look forward toのtoは前置詞なので、後ろには動名詞を用いる。
+The man was seen ( ) the building at midnight./to enter/enter/entered/entering only知覚動詞の受動態では、原形不定詞がto不定詞に変わる。
+I had my assistant ( ) the documents./check/to check/checked/checking/have＋人＋動詞の原形で「人に〜してもらう」。
+She had her car ( ) yesterday./repaired/repair/to repair/repairing/have＋物＋過去分詞で「物を〜してもらう」。
+He got his brother ( ) him with the move./to help/help/helped/helping/get＋人＋to不定詞で「人に〜してもらう」。
+The teacher made the students ( ) the passage aloud./read/to read/reading/reads/make＋人＋動詞の原形で「人に〜させる」。
+The students were made ( ) the passage aloud./to read/read/reading/reads/makeの受動態ではto不定詞を用いる。
+I saw him ( ) the room and sit down./enter/entered/to enter/enters知覚動詞＋人＋原形不定詞で、動作全体を見たことを表す。
+I saw him ( ) across the street when I looked out./running/run/ran/to run知覚動詞＋人＋現在分詞で、動作の進行中の一場面を見たことを表す。
+She was heard ( ) a song in her room./singing/sing/sung/to singhearの受動態では、進行中の動作を表す場合もto不定詞を用いる。
+The issue remains ( )./unresolved/unresolving/unresolve/to resolveremainは補語に形容詞や過去分詞をとり、「未解決のままである」を表す。
+The new policy is expected ( ) the problem./to solve/solving/solve/solvedbe expected to doで「〜すると予想される」を表す。
+He seems ( ) the truth./to know/knowing/know/knownseem to doで「〜するように思われる」を表す。
+She seems ( ) the report already./to have finished/to finish/finishing/having finishedseemの時点より前に完了した行為はto have＋過去分詞で表す。
+The building is said ( ) over a century ago./to have been built/to build/to be built/to have built「〜と言われている」はbe said to do。過去の受動行為はto have been＋過去分詞。
+He is believed ( ) abroad at the moment./to be living/to have lived/to live/to have been lived現在進行中の内容はbe believed to be doingで表す。
+The missing documents are believed ( ) by an employee./to have been stolen/to steal/to be stealing/to have stolen過去の受動行為はto have been＋過去分詞で表す。
+The more you practice, ( ) you become./the more confident/more confident/the most confident/the confidence比較級＋比較級で「〜すればするほど、ますます…」を表す。
+The harder he worked, ( ) he became./the more exhausted/more exhausted/the most exhausted/the exhaustionThe＋比較級, the＋比較級の構文である。
+No other student in the class is ( ) than she is./more diligent/as diligent/most diligent/so diligent比較級＋thanを用いて「彼女より勤勉な生徒はいない」と表す。
+This is by far ( ) book I have ever read./the most interesting/more interesting/most interesting/the more interesting最上級を強調するby farは、the most＋形容詞とともに用いられる。
+He is no less capable ( ) his older brother./than/as/from/to/no less A than Bで「Bに劣らずAだ」を表す。
+She is not so much a teacher ( ) a researcher./as/than/but/like/not so much A as Bで「AというよりむしろB」を表す。
+The issue is more complicated than ( ) at first./it appears/it appearing/appears it/appearing itthanの後には比較対象となる節を置ける。ここではit appearsが適切。
+He has twice ( ) books as I do./as many/as much/more/the most数えられる名詞の複数形にはas many asを用いる。
+This room is three times ( ) that one./as large as/larger than as/as larger as/large than as倍数表現はthree times as＋形容詞＋asの形をとる。
+The sooner we leave, ( ) we will arrive./the earlier/earlier/the earliest/early比較級を用いたThe sooner ..., the earlier ...の構文である。
+There is nothing ( ) than honesty./more valuable/as valuable/most valuable/valuable asnothingなどを修飾する比較級ではmore valuable thanとなる。
+She is one of ( ) researchers in the field./the most respected/more respected/the much respected/most respectingone of the＋最上級＋複数名詞の形を用いる。
+This is the second largest city ( ) the country./in/of/among/at範囲を表す国や地域にはinを用いる。
+He is senior ( ) me by three years./to/than/from/overseniorは比較の意味を持つが、thanではなくtoを用いる。
+This model is superior ( ) the previous one./to/than/from/overbe superior toで「〜より優れている」を表す。
+I prefer studying at home ( ) studying in a café./to/than/rather/asprefer A to Bで「BよりAを好む」。toは前置詞なので動名詞が続く。
+Rather than ( ) the issue, he decided to face it directly./avoid/avoiding/to avoid/avoidedrather thanの後には、ここでは動詞の原形を置く。
+He would prefer ( ) at home tonight./to stay/staying/stay/stayedwould prefer to doで「〜する方を好む」を表す。
+She has no choice but ( ) the truth./to tell/telling/tell/toldhave no choice but to doで「〜する以外に選択肢がない」を表す。
+All you have to do is ( ) the button./press/to press/pressing/pressedAll＋主語＋have to do isの後には動詞の原形を用いる。
+The only thing we can do is ( ) for the result./wait/to wait/waiting/waitedbe動詞の補語となる不定詞では、isの後に原形を用いることができる。
+The fact ( ) he refused the offer surprised everyone./that/which/what/whether同格のthatは直前の名詞factの内容を説明し、後ろに完全な文が続く。
+The question ( ) we should accept the proposal remains unanswered./whether/that/which/whatwhetherは「〜かどうか」という名詞節を導く。
+I have no idea ( ) he got the information./how/which/what/thathowは「どのように」という方法を表す名詞節を導く。
+The reason ( ) he resigned is still unclear./why/which/that/whatreasonの内容を説明する関係副詞whyを用いる。
+This is the place ( ) the two rivers meet./where/which/that/whatwhereの後ろには主語と動詞がそろった完全な文が続く。
+The day ( ) we first met is still vivid in my memory./when/which/where/whatwhenは時を表す関係副詞で、後ろには完全な文が続く。
+The way ( ) he solved the problem was impressive./in which/which/what/howthe wayとhowは原則として同時に用いない。the way in whichが適切。
+This is the best solution ( ) we can think of./that/what/where/how先行詞に最上級が含まれる場合、関係代名詞thatがよく用いられる。
+He is the only person ( ) can solve this problem./who/whom/whose/which先行詞が人で、関係詞節内の主語になるためwhoを用いる。
+The woman ( ) I spoke yesterday is a famous scientist./to whom/whose/which/whatspeak toの目的語にあたるため、前置詞＋whomの形を用いる。
+The company for ( ) she works is based in London./which/that/what/where前置詞の直後には関係代名詞thatを置けない。先行詞が物なのでwhichを用いる。
+The man whose car was stolen reported the incident to the police./whose/which/whom/thatwhoseは所有を表す関係代名詞で、後ろに名詞が続く。
+My brother, ( ) lives in Canada, is visiting us next week./who/that/which/whom非制限用法では関係代名詞thatを用いない。人を説明するためwhoを用いる。
+The museum, ( ) was built in the nineteenth century, attracts many visitors./which/that/where/what非制限用法で物を説明するためwhichを用いる。
+He has three sons, all of ( ) are doctors./whom/which/whose/thatall of whomは人を先行詞とする非制限用法の表現である。
+She bought several books, some of ( ) were written in French./which/whom/whose/thatsome of whichで「そのうちのいくつかは」を表す。
+The proposal, ( ) details have not yet been released, has attracted attention./whose/which/that/whatwhoseは物を先行詞として所有関係を表すこともできる。
+I met a woman ( ) husband is a professional musician./whose/which/whom/thatwhose husbandで「その夫が〜である女性」を表す。
+The house ( ) roof was damaged by the storm has been repaired./whose/which/that/whatwhoseは物の所有・部分関係にも用いられる。
+What matters most is ( ) you do with the opportunities you are given./what/which/that/howwhat you doで「あなたがすること」を表す名詞節になる。
+I don't understand ( ) he means by that remark./what/that/which/whosewhat he meansで「彼が意味していること」を表す。
+You may choose ( ) option seems most appropriate./whichever/whatever/however/whoeverwhicheverは「どちらの〜でも」という選択を表す複合関係形容詞である。
+( ) happens, we must remain calm./Whatever/However/Whichever/WheneverWhatever happensで「何が起ころうとも」を表す。
+( ) carefully you plan, unexpected problems may arise./However/Whatever/Whichever/WheneverHowever＋副詞で「どれほど〜しても」を表す。
+Whoever ( ) the position must be prepared to work hard./gets/get/getting/gotwhoeverが主語になる節では、単数の人を指す場合は三人称単数形を用いる。
+You can invite whoever ( ) you want to the event./you invite/invites/you inviting/you invitedwhoever you wantは「あなたが招待したい人なら誰でも」という名詞節である。
+The more information we gather, ( ) it becomes to make a decision./the easier/easier/the easiest/easiestthe＋比較級, the＋比較級の構文で、後半にもtheを付ける。
+The less you know about the subject, ( ) you should be./the more cautious/more cautious/the most cautious/most cautiousthe less ..., the more ...で「知識が少ないほど、より慎重であるべきだ」となる。
+He is not nearly ( ) his predecessor./as experienced as/more experienced as/so experienced than/experienced as much asnot nearly as ... asで「〜ほど…ではない」を表す。
+This problem is far ( ) than I expected./more difficult/much difficult/most difficult/difficulty farは比較級を強調し、muchやevenと同様に用いられる。
+She is every bit as talented ( ) her sister./as/than/to/fromevery bit as ... asで「まったく同じくらい〜」を表す。
+The situation is getting ( ) worse./progressively/progressive/progression/progressively thanprogressivelyは比較級を修飾し、「ますます」を表す。
+He is the last person I would expect ( ) such a mistake./to make/making/make/to makingexpect＋目的語＋to不定詞の形で「〜が…すると思う」を表す。
+There is no denying ( ) climate change is a serious issue./that/what/which/whetherdenyの後にはthat節を置くことができる。
+It goes without saying ( ) practice is essential for improvement./that/what/which/whetherIt goes without saying that ...で「〜は言うまでもない」。
+It is likely ( ) the meeting will be postponed./that/what/which/whetherIt is likely that ...で「〜という可能性が高い」。
+It occurred to me ( ) I had met him before./that/what/which/whetherIt occurred to me that ...で「〜ということに気づいた」。
+The problem is ( ) there is not enough evidence./that/what/which/whether補語としてthat節を置き、問題の内容を説明している。
+The question is ( ) we can finish the work by tomorrow./whether/that/what/whichbe動詞の補語としてwhether節を用い、「〜かどうか」を表す。
+I am not sure ( ) he will agree with the plan./whether/that/what/whichbe sure whetherで「〜かどうか確信がない」を表す。
+It makes no difference ( ) you agree or not./whether/that/what/whichwhether A or notで「Aかどうか」を表す。
+I wonder ( ) she will be able to attend the conference./if/that/what/whichwonderの後で「〜かどうか」を表すifを用いる。
+The teacher asked me ( ) I had completed the assignment./whether/that/what/whichaskの間接疑問ではwhetherを用いて「〜かどうか」を表せる。
+I cannot remember ( ) I put my keys./where/which/that/whatwhereは場所を尋ねる間接疑問を導く。
+Do you know ( ) the next train leaves?/when/that/which/whatwhenは時を尋ねる間接疑問を導く。
+Could you tell me ( ) this word is pronounced?/how/what/which/thathowは方法や様子を尋ねる間接疑問を導く。
+I have no idea ( ) to solve this problem./how/what/which/thathow to doで「どのように〜すべきか」を表す。
+She could not decide ( ) to choose./which/what/how/thatwhich to chooseで「どれを選ぶべきか」を表す。
+The manager explained ( ) the new system worked./how/what/which/thatexplainの目的語としてhow節を置き、仕組みを説明する。
+He asked me ( ) I had seen the document./whether/that/what/whichaskの間接疑問ではwhetherを用いることができる。
+I would appreciate it if you ( ) me the details./could send/can send/will send/sent丁寧な依頼を表すwould appreciate it if ...ではcouldを用いることが多い。
+I would be grateful if you ( ) this matter as soon as possible./would consider/consider/considered/have considered丁寧な依頼を表す仮定法の表現でwould considerを用いる。
+It is about time the government ( ) action./took/takes/will take/has takenIt is about time＋主語＋過去形で「政府が行動を起こすべき時だ」と表す。
+If only I ( ) what to say at the interview yesterday./had known/knew/know/would know過去の出来事に対する後悔を表すため、If only＋過去完了を用いる。
+He talks as though he ( ) the final decision./had made/makes/has made/will make現在の状況について、実際とは異なる過去の行為を仮定しているため仮定法過去完了を用いる。
+Suppose you ( ) a million dollars, what would you do?/won/win/had won/will winSuppose＋過去形で現在や未来についての仮定を表す。
+Supposing he ( ) tomorrow, what should we do?/does not come/will not come/did not come/had not comeSupposingの後に現在形を用いて、未来の条件を表すことができる。
+Even if he ( ) harder, he would not have won./had trained/trained/would train/has trained過去の事実に反する仮定なので、Even if＋過去完了を用いる。
+Whether you agree ( ) not, the decision has been made./or/and/but/norwhether A or notで「Aであろうとなかろうと」を表す。
+He will not succeed ( ) he changes his attitude./unless/if/although/becauseunlessは「〜しない限り」という条件を表す。
+You can borrow my car ( ) you drive carefully./as long as/as soon as/even though/in caseas long asは「〜する限り」という条件を表す。
+Take an umbrella ( ) it rains later./in case/as if/even if/so thatin caseは「〜するといけないので」という備えを表す。
+He spoke slowly ( ) everyone could understand him./so that/because/even though/as ifso that＋主語＋can/couldで目的を表す。
+The road was closed ( ) the heavy snow./because of/although/despite/whereasbecause ofの後には名詞句が続く。
+( ) being exhausted, she continued working./Despite/Although/Because/Evendespiteは前置詞なので、後ろに名詞や動名詞を置く。
+( ) he was exhausted, he continued working./Although/Despite/Because of/Howeveralthoughは接続詞なので、後ろに主語と動詞を置く。
+( ) the fact that he was inexperienced, he performed well./Despite/Although/However/Evendespite the fact thatで「〜という事実にもかかわらず」を表す。
+He failed the exam, ( ) he had studied very hard./although/even though/despite/because接続詞althoughの後には主語と動詞が続くが、ここでは主節の後に置かれている。
+Much ( ) I respect him, I cannot agree with his opinion./as/though/although/despiteMuch as ...で「大いに〜ではあるが」という譲歩を表す。
+Try ( ) he might, he could not solve the problem./as/though/although/despiteTry as he mightで「いくら努力しても」を表す倒置表現である。
+( ) the weather may be, the event will take place./Whatever/However/Whichever/WheneverWhatever the weather may beで「どのような天候であっても」を表す。
+No matter ( ) difficult it may seem, do not give up./how/what/which/thatNo matter how＋形容詞で「どれほど〜でも」を表す。
+He acted as if nothing ( ) happened./had/have/has/wouldas ifの後で過去の出来事を事実と異なるものとして表すため、過去完了を用いる。
+The result was different from ( ) we had expected./what/that/which/howwhat we had expectedで「私たちが予想していたこと」を表す。
+The company is looking for someone ( ) can manage the project./who/whom/whose/which関係詞節内の主語になる人を先行詞とするためwhoを用いる。
+The candidate ( ) we selected has extensive experience./whom/whose/who's/which関係詞節内でselectedの目的語になるためwhomを用いる。
+The professor to ( ) I owe my success has retired./whom/who/which/that前置詞toの目的語となる人を表すためwhomを用いる。
+The theory on ( ) the research is based has been challenged./which/that/what/where前置詞onの後にはwhichを用い、thatは使わない。
+The village in ( ) he grew up is now a popular tourist destination./which/where/that/what前置詞inの後に関係代名詞whichを置く。whereを使うなら前置詞inは不要。
+The reason for ( ) he was dismissed has not been disclosed./which/why/that/whatforの目的語となる関係代名詞whichを用いる。
+The day on ( ) the contract was signed is important./which/when/that/what前置詞onの後には関係代名詞whichを用いる。
+The house in which she lives ( ) recently renovated./was/has/being/have主語はthe houseで単数。受動態の過去形was renovatedとなる。
+The person ( ) you are looking for is waiting outside./whom/whose/which/whatlook forの目的語になる人を表すためwhomを用いる。目的格は省略も可能。
+The book ( ) I told you about is now available./which/what/where/who先行詞が物で、関係詞節内の前置詞aboutの目的語になるためwhichを用いる。
+The report, ( ) was submitted yesterday, contains several errors./which/that/what/where非制限用法ではthatを使わず、物を説明するwhichを用いる。
+My uncle, ( ) I have not seen for years, is coming to visit./whom/who/whose/which非制限用法で人を目的語として説明するためwhomを用いる。
+She has two daughters, both of ( ) study medicine./whom/which/whose/thatboth of whomで「その二人とも」を表す。
+The committee considered several plans, none of ( ) was acceptable./which/whom/whose/thatnone of whichで「そのうちどれも〜ない」を表す。
+He has a number of books, many of ( ) are quite rare./which/whom/whose/thatmany of whichで「その多くは」を表す。
+The author, ( ) latest novel became a bestseller, will give a lecture./whose/which/whom/thatwhose latest novelで所有関係を表す。
+The city, the history of ( ) dates back thousands of years, attracts many tourists./which/whom/whose/thatthe history of whichで「その歴史が〜である都市」を表す。
+The issue about ( ) we argued yesterday has finally been resolved./which/that/what/where前置詞aboutの目的語となる関係代名詞whichを用いる。
+This is the very document ( ) I was looking for./that/what/which/wherethe veryが先行詞を強調する場合、関係代名詞thatがよく用いられる。
+There is no one ( ) I can rely on./whom/whose/which/what人を先行詞とし、前置詞onの目的語となるためwhomを用いる。目的格は省略可能。
+The reason ( ) she gave for her absence was not convincing./which/why/where/what関係詞節内でgaveの目的語が欠けているため、関係代名詞whichを用いる。
+This is the place ( ) I told you about./which/where/when/whataboutの目的語が欠けているため関係代名詞whichを用いる。whereではaboutの目的語にならない。
+The place ( ) I grew up has changed dramatically./where/which/what/thatwhereの後ろには完全な文が続き、場所を表す。
+The way ( ) she dealt with the crisis impressed us./in which/which/what/howthe way in whichで「〜する方法」を表す。
+I dislike the way ( ) he treats his employees./that/what/how/wherethe way thatで「〜するやり方」を表すことができる。
+The reason why he left early ( ) not clear./is/are/be/were主語の中心はthe reasonで単数なのでisを用いる。
+The number of applicants ( ) increased significantly./has/have/are/wereThe number of＋複数名詞は「〜の数」で単数扱いする。
+A number of applicants ( ) already been interviewed./have/has/is/wasA number of＋複数名詞は「多くの〜」で複数扱いする。
+Neither the teacher nor the students ( ) aware of the change./were/was/is/hasNeither A nor Bでは動詞は近い方の主語に一致する。studentsが複数なのでwere。
+Either the students or the teacher ( ) responsible for the mistake./is/are/were/haveEither A or Bでは動詞は近い方の主語に一致する。teacherが単数なのでis。
+Not only the students but also their teacher ( ) surprised./was/were/have/areNot only A but also Bでは動詞はBに一致する。teacherが単数なのでwas。
+The quality of these products, rather than their prices, ( ) important./is/are/have/were主語の中心はqualityで単数。rather than以下は主語の数に影響しない。
+Each of the participants ( ) given a certificate./was/were/have/areeach of＋複数名詞は単数扱いする。
+Every boy and girl ( ) required to attend the meeting./is/are/were/haveevery A and Bは原則として単数扱いする。
+More than one student ( ) complained about the schedule./has/have/are/weremore than one＋単数名詞は意味上複数でも文法上は単数扱いする。
+Many a student ( ) made the same mistake./has/have/is/aremany a＋単数名詞は単数扱いする。
+The audience ( ) divided in their opinions./were/was/has/is集団を構成する個々の人々を強調する場合、audienceを複数扱いすることがある。
+The police ( ) investigating the incident./are/is/has/waspoliceは常に複数扱いする。
+The news ( ) shocking to everyone./was/were/have/arenewsは形が複数に見えても単数扱いする。
+Physics ( ) one of my favorite subjects./is/are/have/were学問名のphysicsは単数扱いする。
+Ten kilometers ( ) a long distance to walk./is/are/have/were距離・時間・金額などが一つのまとまりを表す場合は単数扱いする。
+Five years ( ) passed since we last met./has/have/is/was期間を一つのまとまりとして捉える場合は単数扱いする。
+The committee ( ) reached its final decision./has/have/are/werecommitteeを一つの組織として捉える場合は単数扱いする。
+A pair of scissors ( ) on the desk./is/are/have/werea pair of＋複数形名詞は単数扱いする。
+These scissors ( ) very sharp./are/is/has/wasscissorsは常に複数形で扱う。
+Neither of the explanations ( ) convincing./is/are/have/wereNeither of＋複数名詞は原則として単数扱いする。
+All of the information ( ) available online./is/are/have/wereinformationは不可算名詞なので単数扱いする。
+Some of the students ( ) absent yesterday./were/was/is/hassome of＋複数名詞では動詞を複数にする。
+Some of the money ( ) missing./is/are/were/havemoneyは不可算名詞なので単数扱いする。
+One of my friends ( ) working abroad now./is/are/have/were主語の中心はoneなので単数扱いする。
+The only one of the students who ( ) passed the exam is my cousin./has/have/are/werewhoの先行詞はthe only oneで単数扱いする。
+He is one of the students who ( ) selected for the program./were/was/is/haswhoの先行詞はstudentsなので複数形wereを用いる。
+She is the only one of the students who ( ) selected for the program./was/were/are/havethe only oneが先行詞の中心となるため単数形wasを用いる。
+The number of people who ( ) applied for the job is increasing./have/has/is/waswhoの先行詞はpeopleなので複数形haveを用いる。
+Not until recently ( ) the importance of sleep./have scientists recognized/scientists have recognized/did scientists recognized/scientists recognizedNot untilが文頭に置かれると主節が倒置し、have scientists recognizedとなる。
+Only when the evidence was presented ( ) the truth./did they realize/they realized/they did realized/realized theyOnly whenが文頭に来ると主節が倒置する。
+Never before ( ) such a difficult challenge./have we faced/we have faced/did we faced/we facedNever beforeが文頭に置かれると現在完了の倒置が起こる。
+On no account ( ) personal information to strangers./should you give/you should give/you give/you should givingOn no accountは否定的な表現で、文頭に置くと倒置する。
+Not only did she apologize, ( ) she also offered to pay for the damage./but/and/or/soNot only A but also Bの構文で、後半はbut alsoとなる。
+So rapidly ( ) that the old system became obsolete./did technology advance/technology advanced/technology did advanced/advanced technologySo＋副詞が文頭に来ると助動詞と主語が倒置する。
+Such was his influence ( ) even his opponents respected him./that/which/what/whoSuch ... that ...で「非常に〜なので…」という結果を表す。
+Little did I realize ( ) my decision would affect so many people./how/what/which/thathow my decision would affect ...で影響の程度を表す間接疑問になる。
+Not a single word ( ) during the entire meeting./was spoken/spoke/has speaking/were spokenNot a single wordが主語で単数。受動態の過去形was spokenを用いる。
+Under no circumstances ( ) the original documents be removed./should/might to/ought to/can toUnder no circumstancesの後は倒置し、should＋主語＋動詞の原形となる。
+Were I in your position, I ( ) the opportunity./would accept/will accept/would have accepted/acceptedWere IはIf I wereの倒置形である。
+Had he followed the instructions, he ( ) the error./would have avoided/would avoid/will avoid/avoidedHad he followedはIf he had followedの倒置形で、過去の仮定を表す。
+Should any problems arise, please ( ) us immediately./contact/contacts/contacting/to contactShould＋主語＋動詞の原形でif節を表す倒置形である。
+No sooner had the announcement been made ( ) the crowd began to cheer./than/when/that/whileNo sooner A than Bで「AするとすぐにB」。
+Hardly had she finished speaking ( ) someone interrupted her./when/than/that/whileHardly A when Bで「AするとすぐにB」。
+So impressive ( ) that the audience gave him a standing ovation./was his performance/his performance was/did his performance be/his performance didSo＋形容詞が文頭に来るとbe動詞と主語が倒置する。
+Not until the final chapter ( ) the significance of the title./did I understand/I understood/I did understood/understood INot until＋副詞句が文頭にあるため、主節はdid I understandとなる。
+It was not until he moved abroad ( ) he became fluent in English./that/when/which/whatIt was not until A that Bで「Aして初めてBした」。
+It is the lack of communication ( ) causes most misunderstandings./that/which/what/who強調構文It is A that Bで、原因を強調している。
+What makes this theory convincing ( ) the amount of evidence supporting it./is/are/be/wereWhat節全体が主語なので単数扱いする。
+All ( ) is required is patience and persistence./that/what/which/whoAllを先行詞とする関係代名詞thatを用いる。
+There is no denying the fact ( ) technology has changed our lives./that/what/which/whetherthe fact thatのthatは同格を表し、後ろに完全な文が続く。
+The possibility ( ) the plan may fail should not be ignored./that/which/what/whetherpossibilityの内容を説明する同格のthatを用いる。
+I am doubtful ( ) he will keep his promise./whether/that/what/whichdoubtfulの後で「〜かどうか」を表すwhether節を用いる。
+It remains to be seen ( ) the new policy will be effective./whether/that/what/whichwhether節が「〜かどうか」という内容を表す。
+I wonder ( ) on earth he got such an idea./how/what/which/thathow on earthで「いったいどうやって」を表す。
+There is no telling ( ) the future will bring./what/that/which/whereThere is no telling what ...で「何が起こるか分からない」を表す。
+The question of ( ) to invest the money is still being discussed./where/what/which/thatwhere to investで「どこに投資するか」を表す。
+She was uncertain about ( ) to respond to the criticism./how/what/which/thathow to respondで「どのように対応するか」を表す。
+I cannot decide ( ) of these two proposals is better./which/what/how/thatwhich of ...で「どちらの〜」を表す。
+The manager asked us ( ) we could finish the project by Friday./whether/that/what/whichaskの間接疑問ではwhetherを用いて「〜できるかどうか」を表す。
+The witness refused to say ( ) he had seen the suspect./whether/that/what/whichsayの目的語としてwhether節を置き、「目撃したかどうか」を表す。
+It is doubtful ( ) the information is accurate./whether/that/what/whichdoubtfulの後ではwhether節を用いて不確実性を表せる。
+I was so tired that I could hardly keep my eyes ( )./open/opening/to open/openedkeep＋目的語＋形容詞で「目的語を〜の状態に保つ」を表す。
+The news left everyone ( )./speechless/speechlessly/speech/speakleave＋目的語＋形容詞で「目的語を〜の状態にする」を表す。
+The unexpected result made him ( ) his original theory./reconsider/to reconsider/reconsidering/reconsideredmake＋人＋動詞の原形で「人に〜させる」。
+I found the lecture ( ) and informative./fascinating/fascinated/fascinate/to fascinatefind＋目的語＋形容詞で「目的語が〜だと分かる」を表す。
+The audience remained ( ) throughout the performance./silent/silently/silence/silencingremainは補語に形容詞をとり、「静かなままでいる」を表す。
+He was so absorbed in reading that he was unaware of what was going ( ) around him./on/off/up/downwhat was going onで「何が起きているか」を表す。
+The issue needs to be dealt ( ) immediately./with/for/at/ondeal withで「〜に対処する」を表し、受動態でも前置詞withを残す。
+The committee is responsible ( ) selecting the candidates./for/to/of/withbe responsible forで「〜に責任がある」を表す。
+His success can be attributed ( ) his determination and hard work./to/for/with/byattribute A to Bで「AをBのせいと考える・AをBに帰する」を表す。
+The company is committed ( ) reducing its environmental impact./to/for/with/atbe committed toのtoは前置詞なので、後ろに動名詞を置く。
+She objected ( ) the proposal on ethical grounds./to/for/against/withobject toで「〜に反対する」。toは前置詞である。
+The new system is designed to prevent errors ( ) occurring./from/of/to/withprevent A from doingで「Aが〜するのを防ぐ」を表す。
+He was accused ( ) leaking confidential information./of/for/with/toaccuse A of Bで「AをBのことで非難する・告発する」を表す。
+She apologized ( ) being late for the meeting./for/to/of/withapologize forで「〜について謝る」を表す。
+The success of the project depends ( ) the cooperation of all members./on/at/in/fordepend onで「〜に依存する」を表す。
+The professor insisted ( ) the importance of independent thinking./on/at/for/toinsist onで「〜を強く主張する」を表す。
+The success of the experiment resulted ( ) careful preparation./from/in/at/withresult fromで「〜が原因で起こる」を表す。
+His careless remark resulted ( ) a serious misunderstanding./in/from/at/withresult inで「〜という結果になる」を表す。
+The new regulations will come ( ) effect next month./into/in/to/atcome into effectで「効力を発する」を表す。
+The negotiations broke ( ) without reaching an agreement./down/up/out/offbreak downは「交渉などが決裂する」という意味である。
+The plane took ( ) despite the heavy rain./off/out/up/overtake offで「飛行機が離陸する」を表す。
+The company has decided to carry ( ) a major restructuring./out/on/over/awaycarry outで「計画などを実行する」を表す。
+The meeting was put ( ) until further notice./off/out/away/overput offで「延期する」を表す。
+The researchers are trying to find ( ) the cause of the problem./out/over/off/awayfind outで「調査して突き止める」を表す。
+The new evidence brought ( ) a significant change in the investigation./about/up/out/overbring aboutで「変化などを引き起こす」を表す。
+The manager pointed ( ) several problems in the proposal./out/at/to/forpoint outで「問題などを指摘する」を表す。
+She came ( ) an old photograph while cleaning the attic./across/along/over/upcome acrossで「偶然見つける・出会う」を表す。
+We must take ( ) account the long-term consequences./into/in/on/for take into accountで「〜を考慮に入れる」を表す。
+His explanation does not account ( ) the difference in results./for/to/of/withaccount forで「〜を説明する」を表す。
+The government should take measures to cope ( ) the crisis./with/for/to/atcope withで「〜に対処する」を表す。
+The company has made a significant contribution ( ) the local community./to/for/with/atcontribution toで「〜への貢献」を表す。
+The decision was made in response ( ) public criticism./to/for/with/atin response toで「〜に応じて」を表す。
+The policy is intended to be beneficial ( ) both employees and employers./to/for/with/atbe beneficial toで「〜に有益である」を表す。
+His attitude is inconsistent ( ) what he said earlier./with/to/for/atbe inconsistent withで「〜と矛盾している」を表す。
+The results are consistent ( ) our initial expectations./with/to/for/atbe consistent withで「〜と一致している」を表す。
+The two theories differ considerably ( ) one another./from/with/to/fordiffer fromで「〜と異なる」を表す。
+Her approach is quite different ( ) that of her colleagues./from/than/to/withdifferent fromで「〜と異なる」を表す。thatはapproachを指す。
+The company is facing a shortage ( ) qualified workers./of/for/with/toa shortage ofで「〜の不足」を表す。
+There is a growing demand ( ) renewable energy./for/of/to/witha demand forで「〜への需要」を表す。
+The increase ( ) prices has affected many households./in/of/for/toan increase inで「〜の増加」を表す。
+The decline ( ) the population has become a serious concern./in/of/for/toa decline inで「〜の減少」を表す。
+He has a strong preference ( ) working independently./for/to/of/witha preference forで「〜を好むこと」を表す。
+The research provides insight ( ) how children acquire language./into/for/to/withinsight intoで「〜への理解・洞察」を表す。
+The government has made an effort ( ) improve public transportation./to/for/at/withmake an effort to doで「〜しようと努力する」を表す。
+She has difficulty ( ) complex instructions./following/to follow/follow/followedhave difficulty doingで「〜するのに苦労する」を表す。
+There is little chance ( ) the two sides reaching an agreement./of/for/to/withchance of doingで「〜する可能性」を表す。
+He is capable ( ) handling difficult situations./of/for/to/withbe capable of doingで「〜する能力がある」を表す。
+The company is on the verge ( ) bankruptcy./of/for/to/withbe on the verge ofで「今にも〜しそうである」を表す。
+The government is in charge ( ) managing the project./of/for/to/withbe in charge of doingで「〜を担当している」を表す。
+She is well aware ( ) the risks involved./of/for/to/withbe aware ofで「〜を認識している」を表す。
+He is reluctant ( ) admit that he was wrong./to/for/of/withbe reluctant to doで「〜することをためらう」を表す。
+The company is likely ( ) expand its operations overseas./to/for/that/withbe likely to doで「〜しそうである」を表す。
+It is unlikely ( ) the negotiations will end today./that/what/which/whetherIt is unlikely that ...で「〜する可能性は低い」を表す。
+There is no guarantee ( ) the plan will succeed./that/what/which/whetherguaranteeの内容を説明する同格のthatを用いる。
+The evidence suggests ( ) the suspect was elsewhere at the time./that/what/which/whethersuggestの目的語としてthat節を用いる。
+The fact remains ( ) much more research is needed./that/what/which/whetherremainの内容を説明する補語としてthat節を用いる。
+It is important that the issue ( ) addressed immediately./be/is/was/beingimportant thatのthat節では、要求・必要を表す動詞の原形を用いることがある。
+The judge ordered that the documents ( ) made public./be/are/were/beingorderが命令の意味の場合、that節では動詞の原形を用いる。
+The committee proposed that the deadline ( ) extended./be/is/was/beingproposeが提案の意味の場合、that節では動詞の原形を用いる。
+It is essential that he ( ) informed of the changes./be/is/was/beingessential thatのthat節では動詞の原形を用いる。
+The doctor insisted that the patient ( ) in bed for another day./stay/stays/stayed/stayinginsistが要求の意味の場合、that節では動詞の原形を用いる。
+I would rather you ( ) this information with anyone./did not share/do not share/not share/had not sharedwould rather＋主語＋過去形で現在・未来についての希望を表す。
+I'd rather you ( ) me before making such a decision./had consulted/consult/consulted/would consult過去の行為への不満や後悔はwould rather＋主語＋過去完了で表す。
+If he ( ) more careful, he would not have made that mistake./had been/were/has been/would be過去の事実に反する仮定ではIf＋過去完了を用いる。
+If she were more experienced, she ( ) the task more efficiently./would handle/will handle/would have handled/handled現在の事実に反する仮定なのでwould＋動詞の原形を用いる。
+If I had accepted the offer, I ( ) in New York now./would be/would have been/will be/am過去の条件が現在の結果に影響する混合仮定法である。
+Without the internet, it ( ) much harder to access information today./would be/would have been/will be/isWithoutが現在の仮定条件を表すため、主節はwould＋原形となる。
+But for his support, I ( ) able to complete the project last year./would not have been/would not be/will not be/am not過去の事実に反する仮定なのでwould not have beenを用いる。
+If it were not for your encouragement, I ( ) up long ago./would have given/would give/will give/gave現在の条件が過去の結果に影響する混合仮定法である。
+If he had not missed the train, he ( ) here by now./would be/would have been/will be/is過去の条件が現在の状態に影響する混合仮定法である。
+I wish I ( ) more confident when I was younger./had been/were/am/would be過去の状態に対する後悔なのでwish＋過去完了を用いる。
+I wish I ( ) speak several languages fluently./could/can/will be able to/had been able to現在の能力についての願望なのでwish＋過去形のcouldを用いる。
+If only she ( ) the truth before making the decision./had known/knew/knows/would know過去の事実に反する願望なのでIf only＋過去完了を用いる。
+He behaves as if he ( ) the only person who matters./were/is/has been/had been現在の事実に反する仮定なのでas if＋過去形を用いる。
+It is time the authorities ( ) action to solve the problem./took/take/will take/have takenIt is time＋主語＋過去形で「〜するべき時だ」を表す。
+I would just as soon you ( ) the matter for the time being./left/leave/will leave/had leftwould just as soon＋主語＋過去形で「むしろ〜してほしい」を表す。
+The proposal is far from ( ) perfect./being/to be/be/beenfar from doingで「決して〜ではない」を表す。
+He was on the point of ( ) the office when the phone rang./leaving/to leave/leave/leftbe on the point of doingで「まさに〜しようとしている」を表す。
+She had no alternative but ( ) the offer./to accept/accept/accepting/acceptedhave no alternative but to doで「〜する以外に選択肢がない」を表す。
+The problem is too serious ( ) ignored./to be/to being/being/to havebe too ... to doの受動形はtoo ... to be＋過去分詞となる。
+The instructions were so complicated that they were difficult ( )./to follow/to be followed/following/followso ... that構文の後で、主語と動詞の関係に注意する。instructionsはfollowの目的語なのでto followとなる。
+He is not the kind of person ( ) easily./to be influenced/influencing/influence/to influencethe kind of person to doで「〜するような人」。ここでは受動の意味なのでto be influenced。
+The book is believed ( ) into more than twenty languages./to have been translated/to translate/to be translating/to have translated過去の受動行為を表すためto have been＋過去分詞を用いる。
+The missing files are thought ( ) accidentally./to have been deleted/to delete/to be deleting/to have deleted過去に削除されたと考えられるためto have been deletedを用いる。
+He appears ( ) the matter very carefully before deciding./to have considered/to consider/considering/having considered決定前に検討したという過去の行為なのでto have consideredを用いる。
+The company is reported ( ) a new branch in Singapore./to be opening/to open/to have opened/opening現在進行中の計画を報道内容として表すためto be openingを用いる。
+The old bridge is said ( ) in the early eighteenth century./to have been constructed/to construct/to be constructing/to have constructed過去の受動行為を表すためto have been constructedを用いる。
+The suspect was seen ( ) the building shortly before the alarm went off./entering/enter/to enter/enteredseeの受動態では原形不定詞がto不定詞になるが、進行中の動作を表す場合はenteringを用いる。
+She was made ( ) her statement in front of the committee./to repeat/repeat/repeating/repeatedmakeの受動態ではto不定詞を用いる。
+The manager had the report ( ) before the meeting./revised/revise/to revise/revisinghave＋物＋過去分詞で「物を〜してもらう」を表す。
+I cannot help ( ) that something is wrong./feeling/to feel/feel/feltcannot help doingで「〜せずにはいられない」を表す。
+It is no use ( ) about things you cannot change./complaining/to complain/complain/complainedIt is no use doingで「〜しても無駄だ」を表す。
+He denied ( ) the documents before the investigation began./having destroyed/to have destroyed/destroying/having been destroyed過去の行為を明確に表すため、deny having＋過去分詞を用いる。
+She narrowly escaped ( ) in the accident./being injured/to be injured/injuring/to injureescapeの後には動名詞を用いる。受動の意味なのでbeing injuredとなる。
+I distinctly remember ( ) the door before leaving./locking/to lock/to have locked/lockremember doingは「〜したことを覚えている」を表す。
+He regrets ( ) the opportunity when he had the chance./not having taken/not to take/not taking/to not take過去に機会を逃したことへの後悔を明確にするため、not having＋過去分詞を用いる。
+The teacher objected to the students ( ) their phones during class./using/use/to use/usedobject toのtoは前置詞なので、後ろに動名詞を用いる。
+She is used to ( ) under pressure./working/work/to work/workedbe used to doingで「〜することに慣れている」を表す。
+The new employee is accustomed to ( ) responsibility for important tasks./taking/take/to take/takenbe accustomed to doingで「〜することに慣れている」を表す。
+He had trouble ( ) the instructions because of the technical terms./understanding/to understand/understand/understoodhave trouble doingで「〜するのに苦労する」を表す。
+The witness claimed ( ) the suspect near the station./to have seen/to see/seeing/to be seen過去に目撃したと主張したため、claim to have＋過去分詞を用いる。
 `,
 3:`
 【サンプル】( ) I known the truth, I would have told you./Had/If/Have/Did/仮定法過去完了の if を省略すると倒置が起こり、「Had + 主語 + 過去分詞」の語順になります(If I had known = Had I known)。
