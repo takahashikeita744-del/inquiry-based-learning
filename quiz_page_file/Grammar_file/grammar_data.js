@@ -390,7 +390,7 @@ I don't know (　　　) he is angry or not./whether/that/what/which/whether A o
 The book, (　　　) I bought yesterday, is very interesting./which/that/what/who/非制限用法の関係代名詞ではthatを使わず、whichを使う。
 My uncle, (　　　) lives in Canada, is coming to Japan./who/whom/whose/which/人を先行詞とする非制限用法の主格関係代名詞whoを使う。
 She has two sisters, both of (　　　) are teachers./whom/who/which/whose/人を表す前置詞ofの目的語なのでwhomを使う。
-The house in (　　　) he lives is very old./which/where/that/what前置詞の後ろでは関係代名詞whichを使う。
+The house in (　　　) he lives is very old./which/where/that/what/前置詞の後ろでは関係代名詞whichを使う。
 I have no idea (　　　) she got the information./how/what/which/who/howで「どのようにして」という方法を表す名詞節を作る。
 The reason (　　　) he gave was not convincing./which/why/where/when/関係詞がgaveの目的語になるため関係代名詞whichを使う。
 This is the most interesting book (　　　) I have ever read./that/what/where/who/最上級を含む先行詞を修飾する関係代名詞にはthatがよく使われる。
