@@ -127,7 +127,12 @@
     var doc={name:name(),weekKey:s.weekKey,weekCoins:s.weekCoins,monthKey:s.monthKey,monthCoins:s.monthCoins,
       updated:Date.now(),icon:ic,log:lg,ts:firebase.firestore.FieldValue.serverTimestamp()};
     return ensureAuth().then(function(uid){
-      return init().collection(COL).doc(uid).set(doc,{merge:true});
+      var ref=init().collection(COL).doc(uid);
+      return ref.set(doc,{merge:true}).catch(function(e){
+        // 古い形式の記録が残っていて拒否された場合は、自分の記録を一度消して作り直します(1回だけ)
+        if(!e||e.code!=="permission-denied")throw e;
+        return ref.delete().then(function(){return ref.set(doc,{merge:true})});
+      });
     }).then(function(){return s});
   }
   function fetchAll(){
