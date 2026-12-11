@@ -589,7 +589,7 @@ The road was closed ( ) the heavy snow./because of/although/despite/whereasbecau
 ( ) being exhausted, she continued working./Despite/Although/Because/Evendespiteは前置詞なので、後ろに名詞や動名詞を置く。
 ( ) he was exhausted, he continued working./Although/Despite/Because of/Howeveralthoughは接続詞なので、後ろに主語と動詞を置く。
 ( ) the fact that he was inexperienced, he performed well./Despite/Although/However/Evendespite the fact thatで「〜という事実にもかかわらず」を表す。
-He failed the exam, ( ) he had studied very hard./although/even though/despite/because接続詞althoughの後には主語と動詞が続くが、ここでは主節の後に置かれている。
+He failed the exam, ( ) he had studied very hard./although/even though/despite/because/接続詞althoughの後には主語と動詞が続くが、ここでは主節の後に置かれている。
 Much ( ) I respect him, I cannot agree with his opinion./as/though/although/despiteMuch as ...で「大いに〜ではあるが」という譲歩を表す。
 Try ( ) he might, he could not solve the problem./as/though/although/despiteTry as he mightで「いくら努力しても」を表す倒置表現である。
 ( ) the weather may be, the event will take place./Whatever/However/Whichever/WheneverWhatever the weather may beで「どのような天候であっても」を表す。
