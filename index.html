@@ -296,7 +296,7 @@ function readAns(k){
   try{const s=JSON.parse(localStorage.getItem(k))||{};return s.ans||0}catch(e){return 0}
 }
 try{
-  const keys=["eitango_stats_v2","eitango2_stats_v1","eitango3_stats_v1","kobun_stats_v1","bungaku_stats_v1","hyoron_stats_v1","nihonshi_stats_v1","sekaishi_stats_v1","kagaku_muki_stats_v1","kagaku_yuki_stats_v1","kagaku_kiso_stats_v1","seibutsu_kiso_stats_v1","kanyouku_stats_v1","eijukugo_stats_v1","grammar1_stats_v1","grammar2_stats_v1","grammar3_stats_v1","seibutu_stats_v1"];
+  const keys=["eitango_stats_v2","eitango2_stats_v1","eitango3_stats_v1","kobun_stats_v1","bungaku_stats_v1","hyoron_stats_v1","nihonshi_stats_v1","sekaishi_stats_v1","kagaku_muki_stats_v1","kagaku_yuki_stats_v1","kagaku_kiso_stats_v1","seibutsu_kiso_stats_v1","kanyouku_stats_v1","eijukugo_stats_v1","grammar1_stats_v1","grammar2_stats_v1","grammar3_stats_v1","seibutu_stats_v1","chiri_nihon_stats_v1","chiri_sekai_stats_v1"];
   const ans=keys.reduce((s,k)=>s+readAns(k),0);
   const L=levelOf(ans),inLv=L.inLv;
   $("lvNum").textContent=L.lv;

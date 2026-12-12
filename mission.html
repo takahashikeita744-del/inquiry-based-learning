@@ -129,12 +129,13 @@ const SUBJ={
   seibutsu:{name:"生物",keys:["seibutu_stats_v1"]},
   bunpo:{name:"英文法",keys:["grammar1_stats_v1","grammar2_stats_v1","grammar3_stats_v1"]},
   kanbun:{name:"漢文単語",keys:["kanyouku_stats_v1"]},
-  jukugo:{name:"英熟語",keys:["eijukugo_stats_v1"]}
+  jukugo:{name:"英熟語",keys:["eijukugo_stats_v1"]},
+  chiri:{name:"地理",keys:["chiri_nihon_stats_v1","chiri_sekai_stats_v1"]}
 };
 
 // ---- デイリー: 毎日かならず出る3つ + ランダム2つ = 5つ ----
 const D_FIXED=["e1","e2","e3"].map(s=>({id:"d_"+s,subj:s,n:100}));
-const D_POOL=["kobun","bungaku","hyoron","nihonshi","kagaku","seibutsu","bunpo","kanbun","jukugo"].map(s=>({id:"d_"+s,subj:s,n:100}));
+const D_POOL=["kobun","bungaku","hyoron","nihonshi","kagaku","seibutsu","bunpo","kanbun","jukugo","chiri"].map(s=>({id:"d_"+s,subj:s,n:100}));
 const D_RANDOM_COUNT=2;
 
 // ---- ウィークリー: かならず出る2つ + ランダム3つ = 5つ ----
@@ -154,6 +155,7 @@ const W_POOL=[
   {id:"w_seibutsu150",type:"subj",s:["seibutsu"],n:150,title:"生物を一週間で150問"},
   {id:"w_bunpo100",type:"subj",s:["bunpo"],n:100,title:"英文法(初級・中級・上級の合計)を一週間で100問"},
   {id:"w_kanbun100",type:"subj",s:["kanbun"],n:100,title:"漢文単語を一週間で100問"},
+  {id:"w_chiri100",type:"subj",s:["chiri"],n:100,title:"地理を一週間で100問"},
   {id:"w_jukugo150",type:"subj",s:["jukugo"],n:150,title:"英熟語を一週間で150問"},
   {id:"w_maxday200",type:"maxday",n:200,title:"1日に200問以上回答する日をつくる"},
   {id:"w_engrate75",type:"srate",s:["e1","e2","e3"],n:75,min:100,final:true,title:"最終的な一週間の英語の正答率75%超え"}
