@@ -39,7 +39,7 @@ button.re{margin-top:10px;padding:8px 16px;border:0;background:var(--navy);color
 .t1{padding:18px 16px 20px;text-align:center;background:linear-gradient(180deg,#fff9de,#fff 60%);border:3px solid var(--gold);border-radius:18px;box-shadow:0 4px 14px rgba(200,150,0,.3)}
 .t1h{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;color:#b57d00;letter-spacing:.08em}
 .t1h svg{width:26px;height:26px;fill:var(--gold);stroke:#b57d00;stroke-width:1.2;stroke-linejoin:round}
-.t1av{width:132px;height:132px;margin:12px auto 10px;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#cfe8ff;
+.t1av{width:min(210px,72%);aspect-ratio:1/1;height:auto;margin:12px auto 12px;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#cfe8ff;
   background:radial-gradient(circle at 35% 25%,#3f7fd0,var(--navy) 75%);border:5px solid #fff;box-shadow:0 0 0 4px var(--gold),0 6px 14px rgba(30,60,120,.3)}
 .t1av svg{width:62%;height:62%;fill:currentColor}
 .t1av img{width:100%;height:100%;object-fit:cover;display:block}
@@ -48,6 +48,16 @@ button.re{margin-top:10px;padding:8px 16px;border:0;background:var(--navy);color
 .t1pt b{font-size:34px;font-weight:800;color:#b57d00}
 .t1pt small{font-size:14px;font-weight:700;margin-left:4px}
 .t1sub{min-height:1.4em;margin-top:2px;font-size:12px;color:#765}
+.t23{margin-top:12px;padding-top:10px;border-top:1px dashed #e6cf7a;display:grid;gap:6px;text-align:left}
+.t23:empty{display:none}
+.t23 .m{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.t23 .m .rk2{width:18px;text-align:center;font-weight:800;color:#8a6a1e}
+.t23 .m:nth-child(1) .rk2{color:#7b8794}.t23 .m:nth-child(2) .rk2{color:#b36b2c}
+.t23 .m .av2{width:30px;height:30px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#cfe8ff;background:radial-gradient(circle at 35% 25%,#3f7fd0,var(--navy) 75%);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--blue)}
+.t23 .m .av2 svg{width:62%;height:62%;fill:currentColor}
+.t23 .m .av2 img{width:100%;height:100%;object-fit:cover;display:block}
+.t23 .m .n2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t23 .m .p2{font-variant-numeric:tabular-nums;color:#765;white-space:nowrap}
 .note{margin-top:14px;font-size:12px;color:#567;line-height:1.7}
 </style>
 </head>
@@ -76,6 +86,7 @@ button.re{margin-top:10px;padding:8px 16px;border:0;background:var(--navy);color
       <div class="t1nm" id="t1nm">-</div>
       <div class="t1pt"><b id="t1pt">-</b><small>コイン</small></div>
       <div class="t1sub" id="t1sub"></div>
+      <div class="t23" id="t23"></div>
     </div>
   </aside>
   </div>
@@ -99,9 +110,23 @@ const AV_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8"
 function renderTop(a){
   $("t1lb").textContent={d:"今日",w:"今週",m:"今月"}[mode]+"の1位";
   const av=$("t1av");av.textContent="";
+  const b=$("t23");b.textContent="";
   if(!a.length){av.innerHTML=AV_SVG;$("t1nm").textContent="まだいません";$("t1pt").textContent="-";$("t1sub").textContent="";return}
   const t=a[0],tie=a.filter(r=>r.v===t.v).length;
-  if(/^data:image\//.test(t.icon)){const im=document.createElement("img");im.alt="";im.src=t.icon;av.appendChild(im)}else av.innerHTML=AV_SVG;
+  // 自分が1位のときは、端末にある元の画像を使って、いちばんきれいに表示します
+  let big=t.icon;
+  if(t.id===FB.pid()){try{const o=localStorage.getItem("usericon_v1");if(/^data:image\//.test(o))big=o}catch(e){}}
+  if(/^data:image\//.test(big)){const im=document.createElement("img");im.alt="";im.decoding="async";im.src=big;av.appendChild(im)}else av.innerHTML=AV_SVG;
+  // 2位・3位を小さく表示
+  a.slice(1,3).forEach((x,i)=>{
+    const m=document.createElement("div");m.className="m";
+    const rk=document.createElement("span");rk.className="rk2";rk.textContent=i+2;
+    const ic=document.createElement("span");ic.className="av2";
+    if(/^data:image\//.test(x.icon)){const im=document.createElement("img");im.alt="";im.src=x.icon;ic.appendChild(im)}else ic.innerHTML=AV_SVG;
+    const n=document.createElement("span");n.className="n2";n.textContent=x.name+(x.id===FB.pid()?"(あなた)":"");
+    const p=document.createElement("span");p.className="p2";p.textContent=fmt(x.v)+" コイン";
+    m.append(rk,ic,n,p);b.appendChild(m);
+  });
   $("t1nm").textContent=t.name+(t.id===FB.pid()?"(あなた)":"");
   $("t1pt").textContent=fmt(t.v);
   $("t1sub").textContent=tie>1?"同率1位が "+tie+" 人います":"";

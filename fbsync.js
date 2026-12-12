@@ -12,7 +12,7 @@
     messagingSenderId:"707691236123",
     appId:"1:707691236123:web:629f20f5fe1f4bc952e1be"
   };
-  var COL="players",SHIFT=3*3600*1000,DAILY_MAX=30000,   // DAILY_MAX: 1日に獲得できるコインの上限。これを超えた日は不正とみなして数えません(Firestoreのルールと同じ値にしてください)
+  var COL="players",SHIFT=3*3600*1000,DAILY_MAX=1000000,   // DAILY_MAX: 1日に獲得できるコインの上限。これを超えた日は不正とみなして数えません(Firestoreのルールと同じ値にしてください)
       MAIL_KEY="mail_v1",WD=["日","月","火","水","木","金","土"];
   function gnow(){return new Date(Date.now()+SHIFT)}
   function p2(n){return String(n).padStart(2,"0")}
@@ -29,25 +29,25 @@
     return id||"p_temp";
   }
   function name(){try{return(localStorage.getItem("username_v1")||"").trim().slice(0,20)||"ゲスト"}catch(e){return"ゲスト"}}
-  // ランキングに送るアイコン: 設定した画像(usericon_v1)から、160px・20000文字以内になるように作る
+  // ランキングに送るアイコン: 設定した画像(usericon_v1)から、240px・30000文字以内になるように作る
   function iconP(){
     return new Promise(function(res){
       var u="",c="";
-      try{u=localStorage.getItem("usericon_v1")||"";c=localStorage.getItem("usericon_s_v2")||""}catch(e){}
+      try{u=localStorage.getItem("usericon_v1")||"";c=localStorage.getItem("usericon_s_v3")||""}catch(e){}
       if(!u)return res("");
       if(c)return res(c);
       var im=new Image();
       im.onerror=function(){res("")};
       im.onload=function(){
         try{
-          var cv=document.createElement("canvas");cv.width=cv.height=160;
+          var cv=document.createElement("canvas");cv.width=cv.height=240;
           var x=cv.getContext("2d"),m=Math.min(im.width,im.height);
-          x.fillStyle="#fff";x.fillRect(0,0,160,160);
-          x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);
+          x.fillStyle="#fff";x.fillRect(0,0,240,240);
+          x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,240,240);
           var q=.9,d=cv.toDataURL("image/jpeg",q);
-          while(d.length>19000&&q>.4){q-=.08;d=cv.toDataURL("image/jpeg",q)}
-          if(d.length>19500)d="";
-          try{localStorage.setItem("usericon_s_v2",d)}catch(e){}
+          while(d.length>29000&&q>.4){q-=.08;d=cv.toDataURL("image/jpeg",q)}
+          if(d.length>29500)d="";
+          try{localStorage.setItem("usericon_s_v3",d)}catch(e){}
           res(d);
         }catch(e){res("")}
       };
@@ -131,10 +131,7 @@
       return ref.set(doc,{merge:true}).catch(function(e){
         // 古い形式の記録が残っていて拒否された場合は、自分の記録を一度消して作り直します(1回だけ)
         if(!e||e.code!=="permission-denied")throw e;
-        // 作り直しは「初めて作る」扱いなので、ルールの上限(今日・昨日それぞれ5000)に合わせて送ります
-        var d2={},k;for(k in doc)d2[k]=doc[k];d2.log={};
-        for(k in lg){var v=lg[k];d2.log[k]=(typeof v==="number")?Math.min(v,5000):v}
-        return ref.delete().then(function(){return ref.set(d2,{merge:true})});
+        return ref.delete().then(function(){return ref.set(doc,{merge:true})});
       });
     }).then(function(){return s});
   }

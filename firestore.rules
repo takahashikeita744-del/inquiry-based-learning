@@ -1,6 +1,6 @@
 rules_version = '2';
 // ランキングの不正対策ルール。Firebaseコンソール → Firestore Database → ルール に、この全文を貼り付けて「公開」します。
-// 値を変えるときは fbsync.js の DAILY_MAX(30000)と合わせてください。
+// 値を変えるときは fbsync.js の DAILY_MAX(1000000)と合わせてください。
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -21,22 +21,21 @@ service cloud.firestore {
         && d.weekCoins is number && d.weekCoins >= 0 && d.weekCoins <= 3000000
         && d.monthCoins is number && d.monthCoins >= 0 && d.monthCoins <= 3000000
         && d.updated is number
-        && (!('icon' in d) || (d.icon is string && d.icon.size() <= 20000))
+        && (!('icon' in d) || (d.icon is string && d.icon.size() <= 32000))
         && d.log is map && d.log.size() <= 120
         && d.ts == request.time;                       // 送信時刻はサーバーの時刻に固定
     }
 
-    // 今日と昨日の1日分は、30000コインまで
+    // 今日と昨日の1日分の上限は100万コイン(実質、制限なし。数字の型だけ確認します)
     function dayOk(d) {
       let t = d.log.get(today(), 0);
       let y = d.log.get(yesterday(), 0);
-      return t is number && y is number && t <= 30000 && y <= 30000;
+      return t is number && y is number && t >= 0 && y >= 0 && t <= 1000000 && y <= 1000000;
     }
 
-    // 初めて作るとき: 今日と昨日だけ、それぞれ5000コインまで(新しいIDを作って一気に稼ぐことを防ぎます)
+    // 初めて作るとき: 今日と昨日の日付だけ入れられます(コイン数の上限はありません)
     function createOk(d) {
-      return d.log.keys().toSet().difference([today(), yesterday()].toSet()).size() == 0
-        && d.log.get(today(), 0) <= 5000 && d.log.get(yesterday(), 0) <= 5000;
+      return d.log.keys().toSet().difference([today(), yesterday()].toSet()).size() == 0;
     }
 
     // 更新するとき: 変えられるのは今日と昨日だけ(古い日の書き換えは禁止、消すのはOK)
