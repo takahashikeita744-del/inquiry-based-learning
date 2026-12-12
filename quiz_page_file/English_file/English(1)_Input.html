@@ -97,6 +97,11 @@ li{margin:4px 0}.hide{display:none}.sub{color:#35557a;font-size:.85rem}
 .q{font-size:1.5rem;text-align:center;line-height:1.6}
 .hintline{text-align:center;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.35rem;letter-spacing:.12em;color:var(--blue-dk);font-weight:700;margin:-4px 0 12px}
 .ety.note{border-left-color:var(--ok);background:var(--okbg)}
+/* コインの画像(ホームと同じ) */
+.coin{background:url("../../picture/coin.png") center/contain no-repeat;border:0;border-radius:0;box-shadow:none}
+.coin::after{display:none}
+.coinline .coin{width:60px;height:60px;margin:-10px 0 -10px -6px}
+.coin.cfly{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -173,7 +178,7 @@ const KEY="eitango_stats_v2",XKEY="eitango_extra_v2",CKEY="coins_v1";
 // ===== ミッション用の記録: 1回答ごとに、日付・教科ごとの回答数と正解数を残す =====
 // コインを一度だけ0に戻す(戻したあとは印が付き、二度とは戻りません)
 try{if(!localStorage.getItem("coins_reset_v2")){localStorage.setItem("coins_v1","0");localStorage.setItem("coins_reset_v2","1")}}catch(e){}
-function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l));try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}}catch(e){}}
+function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l));try{clearTimeout(window.__csy);window.__csy=setTimeout(function(){try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}},6000)}catch(e){}}catch(e){}}
 function missionLog(id,ok){
   try{
     const p=n=>String(n).padStart(2,"0"),dk=d=>d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
@@ -191,6 +196,7 @@ function missionLog(id,ok){
     localStorage.setItem("study_log_v1",JSON.stringify(S));
   }catch(e){}
 }
+let sessReal=0;   // 今回のプレイで、実際に増減したコイン
 function addDaily(ok){
   const d=new Date(Date.now()+10800000),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   const m=rd("daily_v1",{});
@@ -198,6 +204,8 @@ function addDaily(ok){
   r.ans++;if(ok)r.ok++;
   wr("daily_v1",m);
   missionLog(KEY,ok);
+  // コインは1問ごとに反映します(途中でやめても残ります): 正解+5 / ミス-3
+  try{const b=getCoins(),a=Math.min(9999999,Math.max(0,b+(ok?5:-3)));setCoins(a);sessReal+=a-b;coinLog(a-b)}catch(e){}
 }
 const WORDS=[];
 // 1行: 評論用語(「/」で別解),解説,関連情報
@@ -295,7 +303,7 @@ function startTimer(){
   },50);
 }
 
-function start(list){
+function start(list){sessReal=0;
   if(!WORDS.length)return;
   dir=$("dir").value;
   qs=list?shuffle(list.slice()):shuffle(pickWords(Math.min(+$("num").value,WORDS.length)));
@@ -399,8 +407,10 @@ function finish(){
   $("wrongBox").innerHTML=wrong.length?"<ul>"+wrong.map(w=>"<li><b>"+esc(w.e)+"</b> … "+esc(w.j)+"<br><span class='sub'>"+esc(w.y)+"</span></li>").join("")+"</ul>":"";
   $("retry").classList.toggle("hide",!wrong.length);
   // コイン: 正解1問+5、ミス1問−3
-  const gain=right*5-wrong.length*3,before=getCoins(),after=Math.min(9999999,Math.max(0,before+gain));
-  setCoins(after);coinLog(after-before);showCoins(gain,after-before,after);
+  // コインは1問ごとに反映済みです。ここでは結果を表示して、ランキングへ送ります
+  const gain=right*5-wrong.length*3,after=getCoins();
+  showCoins(gain,sessReal,after);
+  try{clearTimeout(window.__csy);window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}
 }
 $("start").onclick=()=>start();
 $("again").onclick=()=>{show("setup");renderStats()};
@@ -422,6 +432,7 @@ if(/[?&]review=1(&|$)/.test(location.search))startReview();   // 「苦手クイ
 $("addBtn").onclick=()=>$("adder").classList.remove("hide");
 $("closeAdd").onclick=()=>$("adder").classList.add("hide");
 $("doAdd").onclick=()=>{const t=$("bulk").value;const n=parse(t);if(n){extra=(typeof extra==="string"?extra:"")+"\n"+t;wr(XKEY,extra)}$("bulk").value="";renderStats();alert(n+"語を追加しました")};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}}});
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>

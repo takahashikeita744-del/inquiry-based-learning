@@ -87,6 +87,11 @@ li{margin:4px 0}.hide{display:none}.sub{color:#35557a;font-size:.85rem}
 @keyframes fly2{0%{transform:translate(0,0);opacity:0}20%{opacity:.7}100%{transform:translate(var(--dx),var(--dn));opacity:0}}
 .q.long{font-size:1.15rem;text-align:left;line-height:1.8;padding:16px 14px}
 .opt{font-size:.95rem}
+/* コインの画像(ホームと同じ) */
+.coin{background:url("../../picture/coin.png") center/contain no-repeat;border:0;border-radius:0;box-shadow:none}
+.coin::after{display:none}
+.coinline .coin{width:60px;height:60px;margin:-10px 0 -10px -6px}
+.coin.cfly{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -148,7 +153,7 @@ const KEY="seibutsu_kiso_stats_v1",XKEY="seibutsu_kiso_extra_v1",CKEY="coins_v1"
 // ===== ミッション用の記録: 1回答ごとに、日付・教科ごとの回答数と正解数を残す =====
 // コインを一度だけ0に戻す(戻したあとは印が付き、二度とは戻りません)
 try{if(!localStorage.getItem("coins_reset_v2")){localStorage.setItem("coins_v1","0");localStorage.setItem("coins_reset_v2","1")}}catch(e){}
-function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l));try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}}catch(e){}}
+function coinLog(d){try{if(!d)return;const k="coin_log_v1",l=JSON.parse(localStorage.getItem(k)||"{}"),t=new Date(Date.now()+10800000),y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");l[y]=(l[y]||0)+d;const ks=Object.keys(l).sort();while(ks.length>70)delete l[ks.shift()];localStorage.setItem(k,JSON.stringify(l));try{clearTimeout(window.__csy);window.__csy=setTimeout(function(){try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}},6000)}catch(e){}}catch(e){}}
 function missionLog(id,ok){
   try{
     const p=n=>String(n).padStart(2,"0"),dk=d=>d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
@@ -166,6 +171,7 @@ function missionLog(id,ok){
     localStorage.setItem("study_log_v1",JSON.stringify(S));
   }catch(e){}
 }
+let sessReal=0;   // 今回のプレイで、実際に増減したコイン
 function addDaily(ok){
   const d=new Date(Date.now()+10800000),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   const m=rd("daily_v1",{});
@@ -173,6 +179,8 @@ function addDaily(ok){
   r.ans++;if(ok)r.ok++;
   wr("daily_v1",m);
   missionLog(KEY,ok);
+  // コインは1問ごとに反映します(途中でやめても残ります): 正解+5 / ミス-3
+  try{const b=getCoins(),a=Math.min(9999999,Math.max(0,b+(ok?5:-3)));setCoins(a);sessReal+=a-b;coinLog(a-b)}catch(e){}
 }
 const WORDS=[];
 function parse(text){let n=0;text.split("\n").forEach(l=>{const a=l.indexOf(",");if(a<1)return;const b=l.indexOf(",",a+1);const names=l.slice(0,a).split("/").map(s=>s.trim()).filter(Boolean),j=(b>0?l.slice(a+1,b):l.slice(a+1)).trim(),y=b>0?l.slice(b+1).trim():"";if(names.length&&j){WORDS.push({e:names[0],names,j,y:y||"関連情報はまだ登録されていません。"});n++}});return n}
@@ -213,7 +221,7 @@ function pickWords(n){
   }).sort((a,b)=>b.k-a.k).slice(0,n).map(x=>x.w);
 }
 
-function start(list){
+function start(list){sessReal=0;
   if(!WORDS.length)return;
   qs=list?shuffle(list.slice()):shuffle(pickWords(Math.min(+$("num").value,WORDS.length)));
   idx=0;right=0;wrong=[];show("quiz");ask();
@@ -277,8 +285,10 @@ function finish(){
   $("wrongBox").innerHTML=wrong.length?"<ul>"+wrong.map(w=>"<li><b>"+esc(w.names.join(" / "))+"</b> … "+esc(w.j)+"<br><span class='sub'>"+esc(w.y)+"</span></li>").join("")+"</ul>":"";
   $("retry").classList.toggle("hide",!wrong.length);
   // コイン: 正解1問+5、ミス1問−3
-  const gain=right*5-wrong.length*3,before=getCoins(),after=Math.min(9999999,Math.max(0,before+gain));
-  setCoins(after);coinLog(after-before);showCoins(gain,after-before,after);
+  // コインは1問ごとに反映済みです。ここでは結果を表示して、ランキングへ送ります
+  const gain=right*5-wrong.length*3,after=getCoins();
+  showCoins(gain,sessReal,after);
+  try{clearTimeout(window.__csy);window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}
 }
 $("start").onclick=()=>start();
 $("again").onclick=()=>{show("setup");renderStats()};
@@ -300,6 +310,7 @@ if(/[?&]review=1(&|$)/.test(location.search))startReview();   // 「苦手クイ
 $("addBtn").onclick=()=>$("adder").classList.remove("hide");
 $("closeAdd").onclick=()=>$("adder").classList.add("hide");
 $("doAdd").onclick=()=>{const t=$("bulk").value;const n=parse(t);if(n){extra=(typeof extra==="string"?extra:"")+"\n"+t;wr(XKEY,extra)}$("bulk").value="";renderStats();alert(n+"件を追加しました")};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){try{window.FB&&FB.syncSoon&&FB.syncSoon()}catch(e){}}});
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
