@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script src="../../loading.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>英熟語9択クイズ</title>
@@ -138,10 +139,8 @@ li{margin:4px 0}.hide{display:none}.sub{color:#35557a;font-size:.85rem}
 </main>
 <div id="fx" aria-hidden="true"></div>
 
+<script src="Jukugo_data.js"></script>
 <script>
-// ===== 熟語データ「英語,日本語,語源」 ここに足せば増やせます =====
-const RAW=`
-`;
 
 const KEY="eijukugo_stats_v1",XKEY="eijukugo_extra_v1",CKEY="coins_v1";
 // 日ごとの記録(英熟語と古文熟語の合計)

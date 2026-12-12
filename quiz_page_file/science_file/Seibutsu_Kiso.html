@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script src="../../loading.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>生物基礎 入力クイズ</title>
@@ -154,13 +155,11 @@ li{margin:4px 0}.hide{display:none}.sub{color:#35557a;font-size:.85rem}
 </main>
 <div id="fx" aria-hidden="true"></div>
 
+<script src="Seibutsu_Kiso_data.js"></script>
 <script>
 // ===== 設定 =====
 const TIME_LIMIT=20; // 1問の制限時間(秒)
-const CASE_SENSITIVE=false; // 英字の大文字と小文字を区別するか
-const RAW=`
-`;
-
+const CASE_SENSITIVE=false; 
 const KEY="seibutsu_kiso_stats_v1",XKEY="seibutsu_kiso_extra_v1",CKEY="coins_v1";
 // ===== ミッション用の記録: 1回答ごとに、日付・教科ごとの回答数と正解数を残す =====
 // コインを一度だけ0に戻す(戻したあとは印が付き、二度とは戻りません)

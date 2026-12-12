@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script src="../../loading.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>生物基礎9択クイズ</title>
@@ -140,11 +141,8 @@ li{margin:4px 0}.hide{display:none}.sub{color:#35557a;font-size:.85rem}
 </main>
 <div id="fx" aria-hidden="true"></div>
 
+<script src="Seibutsu_Kiso_data.js"></script>
 <script>
-// ===== 用語データ「用語,解説,関連情報」(入力式のクイズと同じ問題です) =====
-const RAW=`
-
-`;
 const KEY="seibutsu_kiso_stats_v1",XKEY="seibutsu_kiso_extra_v1",CKEY="coins_v1";
 // 日ごとの記録(全クイズの合計)
 // ===== ミッション用の記録: 1回答ごとに、日付・教科ごとの回答数と正解数を残す =====

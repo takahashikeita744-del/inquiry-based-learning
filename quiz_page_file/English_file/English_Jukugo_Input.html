@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script src="../../loading.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>英熟語入力クイズ</title>
@@ -162,17 +163,11 @@ li{margin:4px 0}.hide{display:none}.sub{color:#35557a;font-size:.85rem}
 </main>
 <div id="fx" aria-hidden="true"></div>
 
+<script src="Jukugo_data.js"></script>
 <script>
 // ===== 設定 =====
 const TIME_LIMIT=20; // 1問の制限時間(秒)
 
-// ===== 評論用語データ「評論用語,解説,関連情報」 ここに足せば増やせます =====
-// ・別の答え方も正解にしたいときは「/」で区切る(最初の言葉が正解として表示されます)
-// ・解説の中に半角のカンマ(,)は使わず「、」を使う
-// ・解説の中に答えの言葉そのものを入れない
-// ※ 下の8個は動作確認用のサンプルです。不要なら消してください
-const RAW=`
-`;
 
 const KEY="eijukugo_stats_v1",XKEY="eijukugo_extra_v1",CKEY="coins_v1";
 // ===== ミッション用の記録: 1回答ごとに、日付・教科ごとの回答数と正解数を残す =====
