@@ -29,31 +29,69 @@
     return id||"p_temp";
   }
   function name(){try{return(localStorage.getItem("username_v1")||"").trim().slice(0,20)||"ゲスト"}catch(e){return"ゲスト"}}
-  // ランキングに送るアイコン: 設定した画像(usericon_v1)から、240px・30000文字以内になるように作る
-  function iconP(){
+  // ===== アイコンの画像 =====
+  // 一覧に使う小さい画像(players に保存)と、1位の枠に使う大きい画像(icons に保存)の2つを作ります。
+  // 一覧は小さくして軽く、大きい画像は1位のぶんだけ後から読むので、画質を上げても動きが重くなりません。
+  var SMALL_PX=128,SMALL_MAX=24000,BIG_PX=512,BIG_MAX=300000;
+  function canWebp(){try{var c=document.createElement("canvas");c.width=c.height=1;return c.toDataURL("image/webp").indexOf("data:image/webp")===0}catch(e){return false}}
+  // 画像(dataURL)を、正方形に切り取り・縮小して、文字数が max 以内になるように圧縮します(WebPが使えれば優先)
+  function makeIcon(src,px,max,q0){
     return new Promise(function(res){
-      var u="",c="";
-      try{u=localStorage.getItem("usericon_v1")||"";c=localStorage.getItem("usericon_s_v3")||""}catch(e){}
-      if(!u)return res("");
-      if(c)return res(c);
       var im=new Image();
       im.onerror=function(){res("")};
       im.onload=function(){
         try{
-          var cv=document.createElement("canvas");cv.width=cv.height=240;
+          var cv=document.createElement("canvas");cv.width=cv.height=px;
           var x=cv.getContext("2d"),m=Math.min(im.width,im.height);
-          x.fillStyle="#fff";x.fillRect(0,0,240,240);
-          x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,240,240);
-          var q=.9,d=cv.toDataURL("image/jpeg",q);
-          while(d.length>29000&&q>.4){q-=.08;d=cv.toDataURL("image/jpeg",q)}
-          if(d.length>29500)d="";
-          try{localStorage.setItem("usericon_s_v3",d)}catch(e){}
-          res(d);
+          x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+          x.fillStyle="#fff";x.fillRect(0,0,px,px);
+          x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,px,px);
+          var web=canWebp(),mime=web?"image/webp":"image/jpeg",q=q0,d=cv.toDataURL(mime,q);
+          while(d.length>max&&q>.35){q-=.07;d=cv.toDataURL(mime,q)}
+          res(d.length>max?"":d);
         }catch(e){res("")}
       };
-      im.src=u;
+      im.src=src;
     });
   }
+  function iconP(){
+    var u="",c="";
+    try{u=localStorage.getItem("usericon_v1")||"";c=localStorage.getItem("usericon_s_v4")||""}catch(e){}
+    if(!u)return Promise.resolve("");
+    if(c)return Promise.resolve(c);
+    return makeIcon(u,SMALL_PX,SMALL_MAX,.9).then(function(d){try{localStorage.setItem("usericon_s_v4",d)}catch(e){}return d});
+  }
+  // 大きい画像は、設定した画像が変わったときだけ送ります
+  function bigMark(u){return u.length+":"+u.slice(0,40)+":"+u.slice(-40)}
+  function uploadBig(uid){
+    var u="";try{u=localStorage.getItem("usericon_v1")||""}catch(e){}
+    if(!u||!/^data:image\//.test(u))return Promise.resolve();
+    var mk=bigMark(u),sent="";try{sent=localStorage.getItem("icon_big_sent_v1")||""}catch(e){}
+    if(sent===mk+"|"+uid)return Promise.resolve();
+    return makeIcon(u,BIG_PX,BIG_MAX,.92).then(function(d){
+      if(!d)return;
+      return init().collection("icons").doc(uid).set({data:d,updated:Date.now()}).then(function(){
+        try{localStorage.setItem("icon_big_sent_v1",mk+"|"+uid)}catch(e){}
+      });
+    });
+  }
+  var bigMem={};
+  function fetchIcon(id){
+    if(bigMem[id]!==undefined)return Promise.resolve(bigMem[id]);
+    return init().collection("icons").doc(id).get().then(function(s){
+      var d=s.exists?(s.data().data||""):"";bigMem[id]=/^data:image\//.test(d)?d:"";return bigMem[id];
+    }).catch(function(){return ""});
+  }
+  // ランキングの一覧を端末に残して、次に開いたとき、すぐ表示できるようにします(上位40人)
+  var CACHE_KEY="ranking_cache_v1";
+  function cacheRows(a){
+    try{
+      var t=a.map(function(r){return{id:r.id,name:r.name,icon:r.icon,log:r.log,weekKey:r.weekKey,weekCoins:r.weekCoins,monthKey:r.monthKey,monthCoins:r.monthCoins}})
+        .sort(function(x,y){return(+y.monthCoins||0)-(+x.monthCoins||0)}).slice(0,40);
+      localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),rows:t}));
+    }catch(e){}
+  }
+  function cachedRows(){try{var c=JSON.parse(localStorage.getItem(CACHE_KEY));return c&&Array.isArray(c.rows)?c:null}catch(e){return null}}
   function myLog(){return rd("coin_log_v1",{})}
 
   // type: "d"=日間 "w"=週間(月〜日) "m"=月間。ref は gnow() 基準の日付
@@ -133,7 +171,11 @@
         if(!e||e.code!=="permission-denied")throw e;
         return ref.delete().then(function(){return ref.set(doc,{merge:true})});
       });
-    }).then(function(){return s});
+    }).then(function(){
+      // 1位の枠に出す大きい画像は、記録の送信とは別に、あとから静かに送ります(失敗しても気にしません)
+      ensureAuth().then(uploadBig).catch(function(){});
+      return s;
+    });
   }
   function fetchAll(){
     return init().collection(COL).limit(1000).get().then(function(q){
@@ -184,8 +226,11 @@
     });
   }
   // 自分のランキング記録を消す(ゲストのまま別の端末のアカウントにログインするときに、二重表示を防ぐため)
-  function deleteMine(){return ensureAuth().then(function(uid){return init().collection(COL).doc(uid).delete()})}
-  window.FB={init:init,ensureAuth:ensureAuth,deleteMine:deleteMine,sync:sync,syncSoon:syncSoon,fetchAll:fetchAll,sums:sums,pid:pid,name:name,gnow:gnow,ymd:ymd,weekKey:weekKey,monthKey:monthKey,
+  function deleteMine(){return ensureAuth().then(function(uid){
+    var db=init();db.collection("icons").doc(uid).delete().catch(function(){});
+    try{localStorage.removeItem("icon_big_sent_v1")}catch(e){}
+    return db.collection(COL).doc(uid).delete()})}
+  window.FB={fetchIcon:fetchIcon,cacheRows:cacheRows,cachedRows:cachedRows,init:init,ensureAuth:ensureAuth,deleteMine:deleteMine,sync:sync,syncSoon:syncSoon,fetchAll:fetchAll,sums:sums,pid:pid,name:name,gnow:gnow,ymd:ymd,weekKey:weekKey,monthKey:monthKey,
     valueOf:valueOf,bounds:bounds,fmtT:fmtT,collectAwards:collectAwards,
     mailList:mailList,mailSave:mailSave,mailUnread:mailUnread,mailSeed:mailSeed};
 })();

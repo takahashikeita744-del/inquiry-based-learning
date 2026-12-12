@@ -67,6 +67,16 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;   // 自分の記録だけ消せる
     }
 
+    // 1位の枠に出す大きい画像(誰でも読めます。書けるのは本人だけ)
+    match /icons/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data', 'updated'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 400000
+        && request.resource.data.updated is number;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
     // ログインしたアカウント(メールアドレス)のバックアップ。本人だけが読み書きできます(ゲストは対象外)
     match /users/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid

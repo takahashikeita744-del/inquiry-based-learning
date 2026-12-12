@@ -9,7 +9,7 @@
   "use strict";
   var ls;try{ls=window.localStorage;ls.length}catch(e){return}
   var USERS="users",DEBOUNCE=4000,MT_KEY="acc_mt_v1",LAST_KEY="acc_last_v1",RELOAD_KEY="acc_reload_v1",SHIFT=3*3600*1000;
-  // 同期する保存データ(player_id_v1 や usericon_s_v2 など、端末ごとのものは含めません)
+  // 同期する保存データ(player_id_v1 や usericon_s_v4 など、端末ごとのものは含めません)
   var FIXED=["daily_v1","coin_log_v1","mission_log_v1","mission_state_v1","study_log_v1","coins_v1","username_v1","usericon_v1","mail_v1","goal_daily_v1"];
   var NEWER=["username_v1","usericon_v1","goal_daily_v1"];   // 新しく変えたほうを使うもの
   var _set=Storage.prototype.setItem,_get=Storage.prototype.getItem,_rm=Storage.prototype.removeItem;
@@ -125,7 +125,7 @@
     var changed=false;merging=true;
     try{
       Object.keys(r.data).forEach(function(k){
-        if(_get.call(ls,k)!==r.data[k]){_set.call(ls,k,r.data[k]);changed=true;if(k==="usericon_v1")_rm.call(ls,"usericon_s_v2")}
+        if(_get.call(ls,k)!==r.data[k]){_set.call(ls,k,r.data[k]);changed=true;if(k==="usericon_v1")_rm.call(ls,"usericon_s_v4")}
       });
       var m=readMt();Object.keys(r.mt).forEach(function(k){m[k]=r.mt[k]});_set.call(ls,MT_KEY,JSON.stringify(m));
     }finally{merging=false}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script src="loading.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ユーザー情報</title>
@@ -215,7 +216,7 @@ const $=id=>document.getElementById(id);
 const NAME_KEY="username_v1",DAILY_KEY="daily_v1",COIN_KEY="coins_v1";
 
 /* ---- ユーザーアイコン(自分で選んだ画像。この端末のブラウザに保存されます) ---- */
-const ICON_KEY="usericon_v1",ICON_S_KEY="usericon_s_v2";
+const ICON_KEY="usericon_v1",ICON_S_KEY="usericon_s_v4";
 const AV_DEFAULT=$("avbig").innerHTML;
 function showIcon(){
   const box=$("avbig");let u="";
@@ -225,7 +226,7 @@ function showIcon(){
 }
 function avMsg(t,err){const m=$("avMsg");m.textContent=t;m.classList.toggle("err",!!err)}
 function squareJpeg(im,size,q){
-  const c=document.createElement("canvas");c.width=c.height=size;const x=c.getContext("2d");
+  const c=document.createElement("canvas");c.width=c.height=size;const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
   const s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2;
   x.fillStyle="#fff";x.fillRect(0,0,size,size);x.drawImage(im,sx,sy,s,s,0,0,size,size);
   return c.toDataURL("image/jpeg",q);
@@ -243,7 +244,7 @@ $("avFile").onchange=e=>{
     im.onerror=()=>avMsg("この画像は使えません。別の画像を選んでください。",true);
     im.onload=()=>{
       try{
-        localStorage.setItem(ICON_KEY,squareJpeg(im,192,.92));
+        localStorage.setItem(ICON_KEY,squareJpeg(im,512,.9));
         localStorage.removeItem(ICON_S_KEY);   // ランキング用の画像は、次に同期するときに作り直す
         showIcon();avMsg("アイコンを変更しました。",false);
       }catch(err){avMsg("保存できませんでした(ブラウザの保存容量を確認してください)。",true)}
